@@ -331,7 +331,7 @@ const sb = supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseKey);
 const I18N = {
   ru: {
     soonBadge:"Скоро", fName:"Имя", fLName:"Фамилия", fMName:"Отчество (если есть)", fAlpha:"Алфавит имени", alphaRu:"Русский", alphaKz:"Казахский", alphaEn:"Английский", needFio:"Впишите имя и фамилию.", fDate:"Дата рождения", fYear:"Интересующий год", fMonth:"Интересующий месяц", calcBtn:"Рассчитать", newCalc:"Новый расчёт", pdf:"Скачать PDF", keyNums:"Главные числа", needName:"Впишите имя и дату рождения.", openCalc:"Открыть", months:"Январь,Февраль,Март,Апрель,Май,Июнь,Июль,Август,Сентябрь,Октябрь,Ноябрь,Декабрь", textBy:"Текст — Numera Shop",
-    calculators:"Калькуляторы", manuals:"Методические пособия", myCalcs:"Мои расчёты", chatbot:"Чат-бот", manualWord:"Методическое пособие", manBack:"← Назад", manUpload:"Загрузить файл", manAddLink:"Добавить ссылку", manLinkAsk:"Вставьте ссылку на методическое пособие:", manEmpty:"Методическое пособие пока не добавлено.", manLink:"Ссылка", manUploading:"Загрузка файла…", manLangNote:"Добавляется для языка, который выбран сейчас: ", manDelAsk:"Удалить этот материал?", calcWord:"Калькулятор", welcomeShop:"Добро пожаловать в Numera Shop!", calcsSoon:"Калькуляторы скоро появятся здесь.", noCalcs:"Здесь будут сохраняться ваши расчёты. Каждый расчёт можно будет открыть снова и скачать.", calcDate:"Дата", calcClient:"Имя", calcBirth:"Дата рождения", download:"Скачать", open:"Открыть", botSell:"Продажа калькуляторов", botCalc:"Расчёты по дате рождения", botSellAll:"Общий бот на все калькуляторы", botSellAllT:"Один бот продаёт все калькуляторы платформы.", botCalcAll:"Общий бот на все расчёты", botCalcAllT:"Один бот делает расчёты по дате рождения по всем калькуляторам.", botOne:"Отдельные боты на каждый калькулятор", botOneT:"Появятся, когда будут готовы калькуляторы.", soon:"Скоро", botIntro:"Здесь вы сможете настроить своего чат-бота в Telegram: выбрать калькулятор, указать свою цену и способ оплаты.", myAccess:"Мой доступ", accOpenForever:"Доступ открыт бессрочно.", accOpenUntil:"Доступ открыт до", accClosed:"Доступ пока не открыт. Обратитесь к администратору.",
+    calculators:"Калькуляторы", manuals:"Методические пособия", myCalcs:"Мои расчёты", chatbot:"Чат-бот", manAddMat:"Добавить материал +", manInsLink:"Вставить ссылку", manSaveLink:"🔗 Сохранить ссылку", manOr:"или", manFileLbl:"Загрузить файл", manUpBtn:"📁 Загрузить файл", manHint:"Можно указать ссылку на документ или загрузить PDF/DOC/DOCX.", manDownload:"Скачать", manNeedFile:"Выберите файл.", manualWord:"Методическое пособие", manBack:"← Назад", manUpload:"Загрузить файл", manAddLink:"Добавить ссылку", manLinkAsk:"Вставьте ссылку на методическое пособие:", manEmpty:"Методическое пособие пока не добавлено.", manLink:"Ссылка", manUploading:"Загрузка файла…", manLangNote:"Добавляется для языка, который выбран сейчас: ", manDelAsk:"Удалить этот материал?", calcWord:"Калькулятор", welcomeShop:"Добро пожаловать в Numera Shop!", calcsSoon:"Калькуляторы скоро появятся здесь.", noCalcs:"Здесь будут сохраняться ваши расчёты. Каждый расчёт можно будет открыть снова и скачать.", calcDate:"Дата", calcClient:"Имя", calcBirth:"Дата рождения", download:"Скачать", open:"Открыть", botSell:"Продажа калькуляторов", botCalc:"Расчёты по дате рождения", botSellAll:"Общий бот на все калькуляторы", botSellAllT:"Один бот продаёт все калькуляторы платформы.", botCalcAll:"Общий бот на все расчёты", botCalcAllT:"Один бот делает расчёты по дате рождения по всем калькуляторам.", botOne:"Отдельные боты на каждый калькулятор", botOneT:"Появятся, когда будут готовы калькуляторы.", soon:"Скоро", botIntro:"Здесь вы сможете настроить своего чат-бота в Telegram: выбрать калькулятор, указать свою цену и способ оплаты.", myAccess:"Мой доступ", accOpenForever:"Доступ открыт бессрочно.", accOpenUntil:"Доступ открыт до", accClosed:"Доступ пока не открыт. Обратитесь к администратору.",
     loginTitle:"Вход в платформу", email:"Email", password:"Пароль", password2:"Повторите пароль", enter:"Войти", forgot:"Забыли пароль?", or:"или",
     registerBtn:"Зарегистрироваться", register:"Регистрация", haveAccount:"← Вернуться ко входу", resetTitle:"Восстановление пароля", sendLink:"Отправить ссылку",
     lastName:"Фамилия", firstName:"Имя", phone:"Телефон", teacherCodeOpt:"Код учителя (если есть)", createAcc:"Создать аккаунт", logout:"Выйти", installApp:"Установить приложение", installHow:"На iPhone/iPad: откройте сайт в Safari, нажмите кнопку «Поделиться» (квадрат со стрелкой) и выберите «На экран «Домой»». На компьютере: в Chrome или Edge нажмите значок установки в адресной строке.", installDone:"Приложение уже установлено на этом устройстве.",
@@ -357,7 +357,7 @@ const I18N = {
   },
   kz: {
     soonBadge:"Жақында", fName:"Аты", fLName:"Тегі", fMName:"Әкесінің аты (болса)", fAlpha:"Есім әліпбиі", alphaRu:"Орыс", alphaKz:"Қазақ", alphaEn:"Ағылшын", needFio:"Аты мен тегін жазыңыз.", fDate:"Туған күні", fYear:"Қызықтыратын жыл", fMonth:"Қызықтыратын ай", calcBtn:"Есептеу", newCalc:"Жаңа есептеу", pdf:"PDF жүктеу", keyNums:"Негізгі сандар", needName:"Аты мен туған күнін жазыңыз.", openCalc:"Ашу", months:"Қаңтар,Ақпан,Наурыз,Сәуір,Мамыр,Маусым,Шілде,Тамыз,Қыркүйек,Қазан,Қараша,Желтоқсан", textBy:"Мәтін — Numera Shop",
-    calculators:"Калькуляторлар", manuals:"Әдістемелік құралдар", myCalcs:"Менің есептеулерім", chatbot:"Чат-бот", manualWord:"Әдістемелік құрал", manBack:"← Артқа", manUpload:"Файл жүктеу", manAddLink:"Сілтеме қосу", manLinkAsk:"Әдістемелік құралдың сілтемесін қойыңыз:", manEmpty:"Әдістемелік құрал әлі қосылмаған.", manLink:"Сілтеме", manUploading:"Файл жүктелуде…", manLangNote:"Қазір таңдалған тілге қосылады: ", manDelAsk:"Бұл материалды жою керек пе?", calcWord:"Калькулятор", welcomeShop:"Numera Shop-қа қош келдіңіз!", calcsSoon:"Калькуляторлар жақында осында пайда болады.", noCalcs:"Мұнда сіздің есептеулеріңіз сақталады. Әр есептеуді қайта ашып, жүктеп алуға болады.", calcDate:"Күні", calcClient:"Аты", calcBirth:"Туған күні", download:"Жүктеу", open:"Ашу", botSell:"Калькуляторларды сату", botCalc:"Туған күн бойынша есептеулер", botSellAll:"Барлық калькуляторларға ортақ бот", botSellAllT:"Бір бот платформаның барлық калькуляторын сатады.", botCalcAll:"Барлық есептеулерге ортақ бот", botCalcAllT:"Бір бот барлық калькуляторлар бойынша туған күнге есептеу жасайды.", botOne:"Әр калькуляторға жеке бот", botOneT:"Калькуляторлар дайын болғанда пайда болады.", soon:"Жақында", botIntro:"Мұнда Telegram-дағы өз чат-ботыңызды баптай аласыз: калькуляторды таңдап, өз бағаңыз бен төлем тәсілін көрсетесіз.", myAccess:"Менің қолжетімділігім", accOpenForever:"Қолжетімділік мерзімсіз ашық.", accOpenUntil:"Қолжетімділік ашық, дейін:", accClosed:"Қолжетімділік әлі ашылмаған. Әкімшіге хабарласыңыз.",
+    calculators:"Калькуляторлар", manuals:"Әдістемелік құралдар", myCalcs:"Менің есептеулерім", chatbot:"Чат-бот", manAddMat:"Материал қосу +", manInsLink:"Сілтеме қою", manSaveLink:"🔗 Сілтемені сақтау", manOr:"немесе", manFileLbl:"Файл жүктеу", manUpBtn:"📁 Файл жүктеу", manHint:"Құжатқа сілтеме көрсетуге немесе PDF/DOC/DOCX жүктеуге болады.", manDownload:"Жүктеп алу", manNeedFile:"Файлды таңдаңыз.", manualWord:"Әдістемелік құрал", manBack:"← Артқа", manUpload:"Файл жүктеу", manAddLink:"Сілтеме қосу", manLinkAsk:"Әдістемелік құралдың сілтемесін қойыңыз:", manEmpty:"Әдістемелік құрал әлі қосылмаған.", manLink:"Сілтеме", manUploading:"Файл жүктелуде…", manLangNote:"Қазір таңдалған тілге қосылады: ", manDelAsk:"Бұл материалды жою керек пе?", calcWord:"Калькулятор", welcomeShop:"Numera Shop-қа қош келдіңіз!", calcsSoon:"Калькуляторлар жақында осында пайда болады.", noCalcs:"Мұнда сіздің есептеулеріңіз сақталады. Әр есептеуді қайта ашып, жүктеп алуға болады.", calcDate:"Күні", calcClient:"Аты", calcBirth:"Туған күні", download:"Жүктеу", open:"Ашу", botSell:"Калькуляторларды сату", botCalc:"Туған күн бойынша есептеулер", botSellAll:"Барлық калькуляторларға ортақ бот", botSellAllT:"Бір бот платформаның барлық калькуляторын сатады.", botCalcAll:"Барлық есептеулерге ортақ бот", botCalcAllT:"Бір бот барлық калькуляторлар бойынша туған күнге есептеу жасайды.", botOne:"Әр калькуляторға жеке бот", botOneT:"Калькуляторлар дайын болғанда пайда болады.", soon:"Жақында", botIntro:"Мұнда Telegram-дағы өз чат-ботыңызды баптай аласыз: калькуляторды таңдап, өз бағаңыз бен төлем тәсілін көрсетесіз.", myAccess:"Менің қолжетімділігім", accOpenForever:"Қолжетімділік мерзімсіз ашық.", accOpenUntil:"Қолжетімділік ашық, дейін:", accClosed:"Қолжетімділік әлі ашылмаған. Әкімшіге хабарласыңыз.",
     loginTitle:"Платформаға кіру", email:"Email", password:"Құпиясөз", password2:"Құпиясөзді қайталаңыз", enter:"Кіру", forgot:"Құпиясөзді ұмыттыңыз ба?", or:"немесе",
     registerBtn:"Тіркелу", register:"Тіркелу", haveAccount:"← Кіруге оралу", resetTitle:"Құпиясөзді қалпына келтіру", sendLink:"Сілтеме жіберу",
     lastName:"Тегі", firstName:"Аты", phone:"Телефон", teacherCodeOpt:"Ұстаз коды (бар болса)", createAcc:"Аккаунт ашу", logout:"Шығу", installApp:"Қосымшаны орнату", installHow:"iPhone/iPad-та: сайтты Safari-де ашып, «Бөлісу» батырмасын (жебелі шаршы) басыңыз да, «Басты экранға» тармағын таңдаңыз. Компьютерде: Chrome немесе Edge мекенжай жолындағы орнату белгісін басыңыз.", installDone:"Қосымша осы құрылғыда орнатылған.",
@@ -383,7 +383,7 @@ const I18N = {
   },
   uz: {
     soonBadge:"Тез орада", fName:"Исм", fLName:"Фамилия", fMName:"Отасининг исми (бўлса)", fAlpha:"Исм алифбоси", alphaRu:"Рус", alphaKz:"Қозоқ", alphaEn:"Инглиз", needFio:"Исм ва фамилияни киритинг.", fDate:"Туғилган сана", fYear:"Қизиқтирган йил", fMonth:"Қизиқтирган ой", calcBtn:"Ҳисоблаш", newCalc:"Янги ҳисоб", pdf:"PDF юклаб олиш", keyNums:"Асосий сонлар", needName:"Исм ва туғилган санани киритинг.", openCalc:"Очиш", months:"Январь,Февраль,Март,Апрель,Май,Июнь,Июль,Август,Сентябрь,Октябрь,Ноябрь,Декабрь", textBy:"Матн — Numera Shop",
-    calculators:"Калькуляторлар", manuals:"Услубий қўлланмалар", myCalcs:"Менинг ҳисобларим", chatbot:"Чат-бот", manualWord:"Услубий қўлланма", manBack:"← Орқага", manUpload:"Файл юклаш", manAddLink:"Ҳавола қўшиш", manLinkAsk:"Услубий қўлланма ҳаволасини қўйинг:", manEmpty:"Услубий қўлланма ҳали қўшилмаган.", manLink:"Ҳавола", manUploading:"Файл юкланмоқда…", manLangNote:"Ҳозир танланган тил учун қўшилади: ", manDelAsk:"Бу материални ўчирасизми?", calcWord:"Калькулятор", welcomeShop:"Numera Shop’га хуш келибсиз!", calcsSoon:"Калькуляторлар тез орада шу ерда пайдо бўлади.", noCalcs:"Бу ерда ҳисобларингиз сақланади. Ҳар бир ҳисобни қайта очиб, юклаб олиш мумкин бўлади.", calcDate:"Сана", calcClient:"Исм", calcBirth:"Туғилган сана", download:"Юклаб олиш", open:"Очиш", botSell:"Калькуляторлар савдоси", botCalc:"Туғилган сана бўйича ҳисоблар", botSellAll:"Барча калькуляторлар учун умумий бот", botSellAllT:"Битта бот платформанинг барча калькуляторларини сотади.", botCalcAll:"Барча ҳисоблар учун умумий бот", botCalcAllT:"Битта бот барча калькуляторлар бўйича туғилган санага ҳисоб қилади.", botOne:"Ҳар бир калькулятор учун алоҳида бот", botOneT:"Калькуляторлар тайёр бўлганда пайдо бўлади.", soon:"Тез орада", botIntro:"Бу ерда Telegram’даги ўз чат-ботингизни созлай оласиз: калькуляторни танлаб, ўз нархингиз ва тўлов усулини кўрсатасиз.", myAccess:"Менинг рухсатим", accOpenForever:"Рухсат муддатсиз очиқ.", accOpenUntil:"Рухсат очиқ, гача:", accClosed:"Рухсат ҳали очилмаган. Администраторга мурожаат қилинг.",
+    calculators:"Калькуляторлар", manuals:"Услубий қўлланмалар", myCalcs:"Менинг ҳисобларим", chatbot:"Чат-бот", manAddMat:"Материал қўшиш +", manInsLink:"Ҳавола қўйиш", manSaveLink:"🔗 Ҳаволани сақлаш", manOr:"ёки", manFileLbl:"Файл юклаш", manUpBtn:"📁 Файл юклаш", manHint:"Ҳужжатга ҳавола кўрсатиш ёки PDF/DOC/DOCX юклаш мумкин.", manDownload:"Юклаб олиш", manNeedFile:"Файлни танланг.", manualWord:"Услубий қўлланма", manBack:"← Орқага", manUpload:"Файл юклаш", manAddLink:"Ҳавола қўшиш", manLinkAsk:"Услубий қўлланма ҳаволасини қўйинг:", manEmpty:"Услубий қўлланма ҳали қўшилмаган.", manLink:"Ҳавола", manUploading:"Файл юкланмоқда…", manLangNote:"Ҳозир танланган тил учун қўшилади: ", manDelAsk:"Бу материални ўчирасизми?", calcWord:"Калькулятор", welcomeShop:"Numera Shop’га хуш келибсиз!", calcsSoon:"Калькуляторлар тез орада шу ерда пайдо бўлади.", noCalcs:"Бу ерда ҳисобларингиз сақланади. Ҳар бир ҳисобни қайта очиб, юклаб олиш мумкин бўлади.", calcDate:"Сана", calcClient:"Исм", calcBirth:"Туғилган сана", download:"Юклаб олиш", open:"Очиш", botSell:"Калькуляторлар савдоси", botCalc:"Туғилган сана бўйича ҳисоблар", botSellAll:"Барча калькуляторлар учун умумий бот", botSellAllT:"Битта бот платформанинг барча калькуляторларини сотади.", botCalcAll:"Барча ҳисоблар учун умумий бот", botCalcAllT:"Битта бот барча калькуляторлар бўйича туғилган санага ҳисоб қилади.", botOne:"Ҳар бир калькулятор учун алоҳида бот", botOneT:"Калькуляторлар тайёр бўлганда пайдо бўлади.", soon:"Тез орада", botIntro:"Бу ерда Telegram’даги ўз чат-ботингизни созлай оласиз: калькуляторни танлаб, ўз нархингиз ва тўлов усулини кўрсатасиз.", myAccess:"Менинг рухсатим", accOpenForever:"Рухсат муддатсиз очиқ.", accOpenUntil:"Рухсат очиқ, гача:", accClosed:"Рухсат ҳали очилмаган. Администраторга мурожаат қилинг.",
     loginTitle:"Платформага кириш", email:"Email", password:"Парол", password2:"Паролни такрорланг", enter:"Кириш", forgot:"Паролни унутдингизми?", or:"ёки",
     registerBtn:"Рўйхатдан ўтиш", register:"Рўйхатдан ўтиш", haveAccount:"← Киришга қайтиш", resetTitle:"Паролни тиклаш", sendLink:"Ҳавола юбориш",
     lastName:"Фамилия", firstName:"Исм", phone:"Телефон", teacherCodeOpt:"Устоз коди (бўлса)", createAcc:"Аккаунт очиш", logout:"Чиқиш", installApp:"Иловани ўрнатиш", installHow:"iPhone/iPad’да: сайтни Safari’да очинг, «Улашиш» тугмасини (стрелкали квадрат) босинг ва «Бош экранга» бандини танланг. Компьютерда: Chrome ёки Edge манзил сатридаги ўрнатиш белгисини босинг.", installDone:"Илова ушбу қурилмада ўрнатилган.",
@@ -431,7 +431,9 @@ function applyLang(){ document.documentElement.dataset.lang = S.lang; document.d
 function setLang(l){
   if (l === "uz" && !canUz()) l = "ru";
   S.lang = l; try { localStorage.setItem(LS_LANG, l); } catch(e){}
-  applyLang(); closeLang(); rerender();
+  applyLang(); closeLang();
+  if (S.user) { location.reload(); return; }
+  rerender();
 }
 function langDrop(){
   const opts = ["kz","ru"].concat(canUz() ? ["uz"] : []);
@@ -652,43 +654,57 @@ function renderManuals(m){
 let MAN_LIST = [];
 async function renderManual(m, id){
   const c = CALC_LIST.find(x => x.id === id); if (!c) return go("manuals");
-  setTitle(c.title[S.lang] || c.title.ru);
+  const ttl = c.title[S.lang] || c.title.ru; setTitle(ttl);
   m.innerHTML = `<button class="btn small ghost" onclick="go('manuals')">${t("manBack")}</button>
-    ${S.isAdmin ? `<div class="admin-bar" style="margin-top:12px"><label class="btn small" style="cursor:pointer">${t("manUpload")}<input type="file" accept=".pdf,application/pdf" style="display:none" onchange="manUpload('${id}', this)"></label>
-      <button class="btn small" onclick="manAddLink('${id}')">${t("manAddLink")}</button><span class="muted" style="font-size:13px">${t("manLangNote")}${S.lang.toUpperCase()}</span></div>` : ""}
-    <div id="manBox" style="margin-top:14px"><div class="empty">${t("loading")}</div></div>`;
+    <div class="row" style="justify-content:space-between;align-items:center;margin:14px 0;flex-wrap:wrap;gap:10px"><h2 style="margin:0">${esc(ttl)} — ${t("manualWord")}</h2>
+    ${S.isAdmin ? `<button class="btn" onclick="manManager('${id}')">${t("manAddMat")}</button>` : ""}</div>
+    <div id="manBox"><div class="empty">${t("loading")}</div></div>`;
   const { data } = await sb.from(P + "_manuals").select("*").eq("calc_id", id).eq("lang", S.lang).order("created_at", { ascending:false });
   MAN_LIST = data || [];
   const box = $("manBox"); if (!box) return;
   box.innerHTML = MAN_LIST.length ? MAN_LIST.map(x => `<div class="man-row"><span class="mi">${x.material_type === "link" ? "🔗" : "📄"}</span>
-      <div class="mb"><b>${esc(x.title || (x.material_type === "link" ? t("manLink") : t("manualWord")))}</b>${x.material_type === "link" && S.isAdmin ? `<small>${esc(x.url || "")}</small>` : ""}</div>
+      <div class="mb"><b>${esc(x.material_type === "link" ? t("manLink") : (x.title || t("manualWord")))}</b>${S.isAdmin ? `<small>${x.material_type === "link" ? esc(x.url || "") + " · " : ""}${new Date(x.created_at).toLocaleDateString("ru-RU")}</small>` : ""}</div>
       <button class="btn small" onclick="manOpen('${x.id}')">${t("open")}</button>
+      ${x.material_type === "file" ? `<button class="btn small" onclick="manOpen('${x.id}', true)">${t("manDownload")}</button>` : ""}
       ${S.isAdmin ? `<button class="btn small ghost" onclick="manDel('${x.id}','${id}')">🗑</button>` : ""}</div>`).join("")
     : `<div class="card empty">${t("manEmpty")}</div>`;
 }
-async function manOpen(mid){
+function manManager(id){
+  const c = CALC_LIST.find(x => x.id === id);
+  modal(`<h2>${esc(c.title[S.lang] || c.title.ru)} · ${S.lang.toUpperCase()}</h2>
+    <label class="f">${t("manInsLink")}</label><input id="manUrl" type="url" placeholder="https://...">
+    <div class="row" style="margin-top:10px"><button class="btn" onclick="manSaveLink('${id}')">${t("manSaveLink")}</button></div>
+    <p class="muted" style="text-align:center;margin:16px 0">${t("manOr")}</p>
+    <label class="f">${t("manFileLbl")}</label><input id="manFile" type="file" accept=".pdf,.doc,.docx">
+    <div class="row" style="margin-top:10px"><button class="btn" onclick="manUpload('${id}')">${t("manUpBtn")}</button><button class="btn ghost" onclick="closeModal()">${t("cancel")}</button></div>
+    <p class="muted" style="font-size:13px;margin-top:14px">${t("manHint")}<br>${t("manLangNote")}${S.lang.toUpperCase()}</p>
+    <div id="manStatus" class="muted" style="margin-top:8px"></div>`);
+}
+async function manOpen(mid, dl){
   const x = MAN_LIST.find(y => y.id === mid); if (!x) return;
   if (x.material_type === "link") return window.open(x.url, "_blank", "noopener");
-  const w = window.open("", "_blank");
-  const { data, error } = await sb.storage.from("shop-manuals").createSignedUrl(x.file_path, 3600);
+  const w = dl ? null : window.open("", "_blank");
+  const name = (x.title || "manual") + (x.file_path.match(/\.[a-z0-9]+$/i) || [".pdf"])[0];
+  const { data, error } = await sb.storage.from("shop-manuals").createSignedUrl(x.file_path, 3600, dl ? { download:name } : undefined);
   if (error || !data) { if (w) w.close(); return toast(t("error")); }
   if (w) w.location = data.signedUrl; else location.href = data.signedUrl;
 }
-async function manUpload(id, inp){
-  const f = inp.files && inp.files[0]; if (!f) return;
-  toast(t("manUploading"));
-  const path = `${id}/${S.lang}/${Date.now()}.pdf`;
-  const up = await sb.storage.from("shop-manuals").upload(path, f, { contentType:"application/pdf" });
-  if (up.error) return toast(t("error") + ": " + up.error.message);
-  const { error } = await sb.from(P + "_manuals").insert({ calc_id:id, lang:S.lang, material_type:"file", file_path:path, title:f.name.replace(/\.pdf$/i, "") });
+async function manUpload(id){
+  const inp = $("manFile"); const f = inp && inp.files && inp.files[0]; if (!f) return toast(t("manNeedFile"));
+  $("manStatus").textContent = t("manUploading");
+  const ext = (f.name.match(/\.[a-z0-9]+$/i) || [".pdf"])[0].toLowerCase();
+  const path = `${id}/${S.lang}/${Date.now()}${ext}`;
+  const up = await sb.storage.from("shop-manuals").upload(path, f, { contentType:f.type || "application/pdf" });
+  if (up.error) { $("manStatus").textContent = ""; return toast(t("error") + ": " + up.error.message); }
+  const { error } = await sb.from(P + "_manuals").insert({ calc_id:id, lang:S.lang, material_type:"file", file_path:path, title:f.name.replace(/\.[a-z0-9]+$/i, "") });
   if (error) return toast(t("error") + ": " + error.message);
-  toast(t("saved")); renderManual($("main"), id);
+  closeModal(); toast(t("saved")); renderManual($("main"), id);
 }
-async function manAddLink(id){
-  const url = (prompt(t("manLinkAsk")) || "").trim(); if (!url) return;
+async function manSaveLink(id){
+  const url = ($("manUrl").value || "").trim(); if (!url) return;
   const { error } = await sb.from(P + "_manuals").insert({ calc_id:id, lang:S.lang, material_type:"link", url });
   if (error) return toast(t("error") + ": " + error.message);
-  toast(t("saved")); renderManual($("main"), id);
+  closeModal(); toast(t("saved")); renderManual($("main"), id);
 }
 async function manDel(mid, id){
   const x = MAN_LIST.find(y => y.id === mid); if (!x || !confirm(t("manDelAsk"))) return;
