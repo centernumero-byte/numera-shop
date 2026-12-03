@@ -13,6 +13,7 @@
 <title>Numera Shop</title>
 <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="calc-portrait.js?v=20261203b"></script>
 <style>
 /* Тема «Чёрный и шампань-золото» — одна для всех языков */
 :root, html[data-lang="ru"], html[data-lang="kz"], html[data-lang="uz"], html[data-lang="uzl"] {
@@ -253,6 +254,36 @@ body { background:#050403 !important; }
 .ns-logo { animation:nsGlow 4s ease-in-out infinite; }
 .ns-spark { animation:nsTw 3s ease-in-out infinite; } .ns-spark:nth-child(2n){ animation-delay:1.2s; } .ns-spark:nth-child(3n){ animation-delay:2s; }
 @keyframes nsTw { 0%,100% { opacity:.2; } 50% { opacity:1; } }
+
+.soon-card { opacity:.55; cursor:default; }
+.res-head { text-align:center; margin-bottom:16px; }
+.res-title { font-size:38px; }
+.res-sub { font-size:18px; color:#f3ece0; margin:4px 0 14px; }
+.key-nums { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+.kn { min-width:120px; border:1px solid rgba(214,170,90,.45); border-radius:14px; padding:10px 12px; background:rgba(214,170,90,.06); }
+.kn b { display:block; font-family:"Cormorant Garamond",Georgia,serif; font-size:32px; color:#f3dcaa; line-height:1; }
+.kn span { font-size:13px; color:var(--muted); }
+.res-block { margin-bottom:16px; }
+.res-block h2 { font-size:28px; margin-bottom:10px; }
+.res-item { display:flex; gap:16px; align-items:flex-start; padding:12px 0; border-top:1px solid rgba(214,170,90,.2); }
+.res-item:first-of-type { border-top:0; }
+.res-num { flex-shrink:0; width:52px; height:52px; border-radius:50%; border:1.5px solid #e2bd7c; display:flex; align-items:center; justify-content:center;
+  font-family:"Cormorant Garamond",Georgia,serif; font-size:26px; color:#f3dcaa; box-shadow:0 0 12px rgba(226,189,124,.3); }
+.res-txt { flex:1; min-width:0; }
+.res-lab { color:#e2bd7c; font-size:14px; text-transform:uppercase; letter-spacing:1px; margin-bottom:4px; }
+.res-txt .article { max-width:none; font-size:16px; }
+.res-txt .article h3 { font-size:20px; margin:10px 0 6px; color:#f3dcaa; }
+@media (max-width:860px){ .res-title { font-size:28px; } .res-num { width:42px; height:42px; font-size:21px; } .res-item { gap:10px; } }
+@media print {
+  body { background:#fff !important; color:#222 !important; }
+  .sidebar, .topbar, .noprint, .calc-form, footer.foot, .wave, #toast { display:none !important; }
+  .platform, .main { display:block !important; border:0 !important; padding:0 !important; background:#fff !important; box-shadow:none !important; }
+  .card, .res-head { background:#fff !important; border:1px solid #d8c29a !important; box-shadow:none !important; break-inside:auto; }
+  .gold-text, .res-title, .res-block h2 { background:none !important; -webkit-text-fill-color:#9a6f2c !important; color:#9a6f2c !important; animation:none !important; }
+  .res-sub, .article, .res-txt, .kn span { color:#222 !important; }
+  .kn b, .res-num { color:#9a6f2c !important; box-shadow:none !important; }
+  .res-block { break-inside:auto; } .res-item { break-inside:avoid; }
+}
 </style>
 </head>
 <body>
@@ -283,6 +314,7 @@ const sb = supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseKey);
 /* ========= Тексты интерфейса ========= */
 const I18N = {
   ru: {
+    soonBadge:"Скоро", fName:"Имя", fDate:"Дата рождения", fYear:"Интересующий год", fMonth:"Интересующий месяц", calcBtn:"Рассчитать", newCalc:"Новый расчёт", pdf:"Скачать PDF", keyNums:"Главные числа", needName:"Впишите имя и дату рождения.", openCalc:"Открыть", months:"Январь,Февраль,Март,Апрель,Май,Июнь,Июль,Август,Сентябрь,Октябрь,Ноябрь,Декабрь", textBy:"Текст — Numera Shop",
     calculators:"Калькуляторы", manuals:"Методические пособия", myCalcs:"Мои расчёты", chatbot:"Чат-бот", calcWord:"Калькулятор", welcomeShop:"Добро пожаловать в Numera Shop!", calcsSoon:"Калькуляторы скоро появятся здесь.", noCalcs:"Здесь будут сохраняться ваши расчёты. Каждый расчёт можно будет открыть снова и скачать.", calcDate:"Дата", calcClient:"Имя", calcBirth:"Дата рождения", download:"Скачать", open:"Открыть", botSell:"Продажа калькуляторов", botCalc:"Расчёты по дате рождения", botSellAll:"Общий бот на все калькуляторы", botSellAllT:"Один бот продаёт все калькуляторы платформы.", botCalcAll:"Общий бот на все расчёты", botCalcAllT:"Один бот делает расчёты по дате рождения по всем калькуляторам.", botOne:"Отдельные боты на каждый калькулятор", botOneT:"Появятся, когда будут готовы калькуляторы.", soon:"Скоро", botIntro:"Здесь вы сможете настроить своего чат-бота в Telegram: выбрать калькулятор, указать свою цену и способ оплаты.", myAccess:"Мой доступ", accOpenForever:"Доступ открыт бессрочно.", accOpenUntil:"Доступ открыт до", accClosed:"Доступ пока не открыт. Обратитесь к администратору.",
     loginTitle:"Вход в платформу", email:"Email", password:"Пароль", password2:"Повторите пароль", enter:"Войти", forgot:"Забыли пароль?", or:"или",
     registerBtn:"Зарегистрироваться", register:"Регистрация", haveAccount:"← Вернуться ко входу", resetTitle:"Восстановление пароля", sendLink:"Отправить ссылку",
@@ -308,6 +340,7 @@ const I18N = {
     newPw:"Новый пароль (минимум 6 символов):"
   },
   kz: {
+    soonBadge:"Жақында", fName:"Аты", fDate:"Туған күні", fYear:"Қызықтыратын жыл", fMonth:"Қызықтыратын ай", calcBtn:"Есептеу", newCalc:"Жаңа есептеу", pdf:"PDF жүктеу", keyNums:"Негізгі сандар", needName:"Аты мен туған күнін жазыңыз.", openCalc:"Ашу", months:"Қаңтар,Ақпан,Наурыз,Сәуір,Мамыр,Маусым,Шілде,Тамыз,Қыркүйек,Қазан,Қараша,Желтоқсан", textBy:"Мәтін — Numera Shop",
     calculators:"Калькуляторлар", manuals:"Әдістемелік құралдар", myCalcs:"Менің есептеулерім", chatbot:"Чат-бот", calcWord:"Калькулятор", welcomeShop:"Numera Shop-қа қош келдіңіз!", calcsSoon:"Калькуляторлар жақында осында пайда болады.", noCalcs:"Мұнда сіздің есептеулеріңіз сақталады. Әр есептеуді қайта ашып, жүктеп алуға болады.", calcDate:"Күні", calcClient:"Аты", calcBirth:"Туған күні", download:"Жүктеу", open:"Ашу", botSell:"Калькуляторларды сату", botCalc:"Туған күн бойынша есептеулер", botSellAll:"Барлық калькуляторларға ортақ бот", botSellAllT:"Бір бот платформаның барлық калькуляторын сатады.", botCalcAll:"Барлық есептеулерге ортақ бот", botCalcAllT:"Бір бот барлық калькуляторлар бойынша туған күнге есептеу жасайды.", botOne:"Әр калькуляторға жеке бот", botOneT:"Калькуляторлар дайын болғанда пайда болады.", soon:"Жақында", botIntro:"Мұнда Telegram-дағы өз чат-ботыңызды баптай аласыз: калькуляторды таңдап, өз бағаңыз бен төлем тәсілін көрсетесіз.", myAccess:"Менің қолжетімділігім", accOpenForever:"Қолжетімділік мерзімсіз ашық.", accOpenUntil:"Қолжетімділік ашық, дейін:", accClosed:"Қолжетімділік әлі ашылмаған. Әкімшіге хабарласыңыз.",
     loginTitle:"Платформаға кіру", email:"Email", password:"Құпиясөз", password2:"Құпиясөзді қайталаңыз", enter:"Кіру", forgot:"Құпиясөзді ұмыттыңыз ба?", or:"немесе",
     registerBtn:"Тіркелу", register:"Тіркелу", haveAccount:"← Кіруге оралу", resetTitle:"Құпиясөзді қалпына келтіру", sendLink:"Сілтеме жіберу",
@@ -333,6 +366,7 @@ const I18N = {
     newPw:"Жаңа құпиясөз (кемінде 6 таңба):"
   },
   uz: {
+    soonBadge:"Тез орада", fName:"Исм", fDate:"Туғилган сана", fYear:"Қизиқтирган йил", fMonth:"Қизиқтирган ой", calcBtn:"Ҳисоблаш", newCalc:"Янги ҳисоб", pdf:"PDF юклаб олиш", keyNums:"Асосий сонлар", needName:"Исм ва туғилган санани киритинг.", openCalc:"Очиш", months:"Январь,Февраль,Март,Апрель,Май,Июнь,Июль,Август,Сентябрь,Октябрь,Ноябрь,Декабрь", textBy:"Матн — Numera Shop",
     calculators:"Калькуляторлар", manuals:"Услубий қўлланмалар", myCalcs:"Менинг ҳисобларим", chatbot:"Чат-бот", calcWord:"Калькулятор", welcomeShop:"Numera Shop’га хуш келибсиз!", calcsSoon:"Калькуляторлар тез орада шу ерда пайдо бўлади.", noCalcs:"Бу ерда ҳисобларингиз сақланади. Ҳар бир ҳисобни қайта очиб, юклаб олиш мумкин бўлади.", calcDate:"Сана", calcClient:"Исм", calcBirth:"Туғилган сана", download:"Юклаб олиш", open:"Очиш", botSell:"Калькуляторлар савдоси", botCalc:"Туғилган сана бўйича ҳисоблар", botSellAll:"Барча калькуляторлар учун умумий бот", botSellAllT:"Битта бот платформанинг барча калькуляторларини сотади.", botCalcAll:"Барча ҳисоблар учун умумий бот", botCalcAllT:"Битта бот барча калькуляторлар бўйича туғилган санага ҳисоб қилади.", botOne:"Ҳар бир калькулятор учун алоҳида бот", botOneT:"Калькуляторлар тайёр бўлганда пайдо бўлади.", soon:"Тез орада", botIntro:"Бу ерда Telegram’даги ўз чат-ботингизни созлай оласиз: калькуляторни танлаб, ўз нархингиз ва тўлов усулини кўрсатасиз.", myAccess:"Менинг рухсатим", accOpenForever:"Рухсат муддатсиз очиқ.", accOpenUntil:"Рухсат очиқ, гача:", accClosed:"Рухсат ҳали очилмаган. Администраторга мурожаат қилинг.",
     loginTitle:"Платформага кириш", email:"Email", password:"Парол", password2:"Паролни такрорланг", enter:"Кириш", forgot:"Паролни унутдингизми?", or:"ёки",
     registerBtn:"Рўйхатдан ўтиш", register:"Рўйхатдан ўтиш", haveAccount:"← Киришга қайтиш", resetTitle:"Паролни тиклаш", sendLink:"Ҳавола юбориш",
@@ -530,6 +564,7 @@ function route(){
   else if (h[0] === "fav") S.view = { t:"fav" };
   else if (h[0] === "access") S.view = { t:"access" };
   else if (h[0] === "calcs") S.view = { t:"calcs" };
+  else if (h[0] === "calc" && h[1]) S.view = { t:"calc", id:h[1], saved:h[2] || null };
   else if (h[0] === "bot") S.view = { t:"bot", tab:h[1] === "calc" ? "calc" : "sell" };
   else S.view = { t:"home" };
   renderApp(); window.scrollTo(0, 0);
@@ -543,7 +578,7 @@ function renderApp(){
   const item = (on, icon, label, h) => `<button class="nav-item ${on?'active':''}" onclick="go('${h}');$('sidebar').classList.remove('open')"><span class="nav-icon">${icon}</span> ${esc(label)}</button>`;
   $("app").innerHTML = `<div class="platform">
     <aside class="sidebar" id="sidebar">${waveSvg("ws","left:-40px;bottom:10px;width:360px;height:140px")}<div class="side-head">${logoHtml()}<button class="burger" onclick="$('sidebar').classList.toggle('open')">☰</button></div>
-      <div class="nav">${item(v==="home" || (root && root===secBySlug("calculators")?.id), IC.calc, t("calculators"), "")}
+      <div class="nav">${item(v==="home" || v==="calc" || (root && root===secBySlug("calculators")?.id), IC.calc, t("calculators"), "")}
         ${item(root && root===secBySlug("manuals")?.id, IC.book, t("manuals"), "s/" + (secBySlug("manuals")?.id || ""))}
         ${item(v==="calcs", IC.layers, t("myCalcs"), "calcs")}
         ${item(v==="bot", IC.bot, t("chatbot"), "bot")}
@@ -564,6 +599,8 @@ function renderMain(){
   if (v.t === "bot") { setTitle(t("chatbot")); return renderBot(m, v.tab); }
   if (v.t === "calcs" && !S.hasAccess) { setTitle(t("myCalcs")); return m.innerHTML = noAccessHtml(); }
   if (v.t === "calcs") { setTitle(t("myCalcs")); return renderCalcs(m); }
+  if (v.t === "calc" && !S.hasAccess) { setTitle(""); return m.innerHTML = noAccessHtml(); }
+  if (v.t === "calc") return renderCalc(m, v.id, v.saved);
   if (!S.hasAccess) { setTitle(v.t === "sec" ? L(S.byId[v.id],"title") : t(v.t === "fav" ? "favorites" : "home")); return m.innerHTML = noAccessHtml(); }
   if (v.t === "sec") return renderSection(m, v.id);
   if (v.t === "mat") return renderMaterial(m, v.id);
@@ -581,9 +618,73 @@ function renderHome(m){
   const list = cs ? kids(cs.id) : [];
   m.innerHTML = `<div class="shop-hero"><h2 class="gold-text">${t("welcomeShop")}</h2><p>${esc(CONFIG.welcome[S.lang] || CONFIG.welcome.ru)}</p></div>
     ${S.hasAccess ? "" : noAccessHtml() + "<br>"}
-    ${S.isAdmin && cs ? `<div class="admin-bar"><button class="btn small" onclick="secForm(null,'${cs.id}')">${t("addFolder")}</button><button class="btn small ghost" onclick="secForm('${cs.id}')">${t("editSec")}</button></div>` : ""}
-    ${list.length ? `<div class="calc-grid">${list.map(s => `<button class="calc-card" onclick="go('s/${s.id}')"><div class="ci">${s.icon && !/^\p{Extended_Pictographic}/u.test(s.icon) ? esc(s.icon) : IC.calc}</div><div class="ct">${esc(L(s,"title"))}${s.is_active ? "" : `<span class="draft">${t("draft")}</span>`}</div><div class="cf"><span>${t("calcWord")}</span><b>→</b></div></button>`).join("")}</div>`
-      : `<div class="card empty"><div class="big-ic">${IC.calc}</div><p>${t("calcsSoon")}</p></div>`}`;
+    <div class="calc-grid">${CALC_LIST.map(c => { const ok = !!(window.NSCALC && NSCALC[c.id]);
+      return `<button class="calc-card ${ok ? "" : "soon-card"}" onclick="${ok ? `go('calc/${c.id}')` : ""}"><div class="ci">${CIC[c.id]}</div><div class="ct">${esc(c.title[S.lang] || c.title.ru)}</div><div class="cf"><span>${ok ? t("calcWord") : t("soonBadge")}</span><b>→</b></div></button>`; }).join("")}</div>`;
+}
+
+
+/* ========= Калькуляторы ========= */
+const CALC_LIST = [
+  { id:"portrait", title:{ ru:"Цифровой портрет", kz:"Цифрлық портрет", uz:"Рақамли портрет" } },
+  { id:"forecast", title:{ ru:"Нумерология прогнозирования", kz:"Болжау нумерологиясы", uz:"Башорат нумерологияси" } },
+  { id:"events", title:{ ru:"Событийная матрица", kz:"Оқиғалар матрицасы", uz:"Воқеалар матрицаси" } },
+  { id:"archetypes", title:{ ru:"Предназначение по архетипам", kz:"Архетиптер бойынша мақсат", uz:"Архетиплар бўйича тақдир йўли" } },
+  { id:"square", title:{ ru:"Квадрат судьбы", kz:"Тағдыр шаршысы", uz:"Тақдир квадрати" } }
+];
+const CIC = {
+  portrait:`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="32" cy="24" r="11"/><path d="M12 56c2-11 10-17 20-17s18 6 20 17"/><text x="32" y="28.5" font-size="12" text-anchor="middle" fill="currentColor" stroke="none" font-family="Georgia,serif">9</text><circle cx="32" cy="32" r="29" opacity=".5"/></svg>`,
+  forecast:`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M28 10a22 22 0 1 0 26 26A18 18 0 0 1 28 10z"/><circle cx="46" cy="16" r="6"/><path d="M46 4v4M46 24v4M34 16h4M54 16h4M38 8l3 3M51 21l3 3M54 8l-3 3"/></svg>`,
+  events:`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="12" width="48" height="44" rx="5"/><path d="M8 24h48M20 6v10M44 6v10"/><circle cx="20" cy="34" r="2.5"/><circle cx="32" cy="34" r="2.5"/><circle cx="44" cy="34" r="2.5"/><circle cx="20" cy="46" r="2.5"/><circle cx="32" cy="46" r="2.5"/><path d="M40 46l3 3 6-6"/></svg>`,
+  archetypes:`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M32 6l7 15 16 2-12 11 3 16-14-8-14 8 3-16L9 23l16-2z"/><circle cx="32" cy="30" r="6"/></svg>`,
+  square:`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="10" y="10" width="44" height="44" rx="3"/><path d="M24.7 10v44M39.3 10v44M10 24.7h44M10 39.3h44"/><text x="17.3" y="21" font-size="9" text-anchor="middle" fill="currentColor" stroke="none">1</text><text x="32" y="35.5" font-size="9" text-anchor="middle" fill="currentColor" stroke="none">5</text><text x="46.7" y="50" font-size="9" text-anchor="middle" fill="currentColor" stroke="none">9</text></svg>`
+};
+const L3t = o => (o && (o[S.lang] || o.ru)) || "";
+function calcText(C, sec, n){ const T = C.T; return (T[S.lang] && T[S.lang][sec] && T[S.lang][sec][String(n)]) || (T.ru[sec] && T.ru[sec][String(n)]) || ""; }
+function calcForm(C, inp){
+  const now = new Date(), mon = t("months").split(",");
+  const v = inp || { name:"", date:"", iyear:now.getFullYear(), imonth:now.getMonth()+1 };
+  const f = C.fields;
+  return `<div class="card calc-form" style="margin-bottom:18px">
+    <div class="grid3">
+      <div><label class="f">${t("fName")}</label><input id="cName" value="${esc(v.name || "")}" autocomplete="off"></div>
+      <div><label class="f">${t("fDate")}</label><input id="cDate" type="date" min="1900-01-01" max="2099-12-31" value="${esc(v.date || "")}"></div>
+      ${f.includes("year") ? `<div><label class="f">${t("fYear")}</label><input id="cYear" type="number" min="1900" max="2100" value="${esc(v.iyear)}"></div>` : ""}
+      ${f.includes("month") ? `<div><label class="f">${t("fMonth")}</label><select id="cMonth">${mon.map((x,i) => `<option value="${i+1}" ${Number(v.imonth)===i+1?"selected":""}>${x}</option>`).join("")}</select></div>` : ""}
+    </div>
+    <div class="row" style="margin-top:16px"><button class="btn" onclick="runCalc('${C.id}')">${t("calcBtn")}</button></div><div class="msg" id="cMsg"></div></div>`;
+}
+async function renderCalc(m, id, savedId){
+  const C = window.NSCALC && NSCALC[id];
+  if (!C) { setTitle(""); return m.innerHTML = `<div class="card empty"><p>${t("calcsSoon")}</p></div>`; }
+  setTitle(L3t(C.title));
+  let inp = null;
+  if (savedId) { const { data } = await sb.from(P + "_calculations").select("result").eq("id", savedId).maybeSingle(); inp = data && data.result && data.result.input; }
+  m.innerHTML = `<p class="intro noprint">${esc(L3t(C.short))}</p>${calcForm(C, inp)}<div id="calcOut"></div>`;
+  if (inp) showResult(C, inp);
+}
+function readInput(C){
+  const name = $("cName").value.trim(), date = $("cDate").value;
+  if (!name || !/^\d{4}-\d{2}-\d{2}$/.test(date)) { const mm = $("cMsg"); mm.textContent = t("needName"); mm.className = "msg err"; return null; }
+  const [y, mo, d] = date.split("-").map(Number);
+  return { name, date, day:d, month:mo, year:y, iyear:Number(($("cYear") || {}).value || new Date().getFullYear()), imonth:Number(($("cMonth") || {}).value || 1) };
+}
+async function runCalc(id){
+  const C = NSCALC[id]; const inp = readInput(C); if (!inp) return;
+  $("cMsg").textContent = "";
+  showResult(C, inp);
+  await sb.from(P + "_calculations").insert({ user_id:S.user.id, calculator:id, client_name:inp.name, birth_date:inp.date, result:{ input:inp } });
+}
+function showResult(C, inp){
+  const R = C.compute(inp), dt = `${String(inp.day).padStart(2,"0")}.${String(inp.month).padStart(2,"0")}.${inp.year}`;
+  const out = $("calcOut"); if (!out) return;
+  out.innerHTML = `<div class="res-head card"><div class="res-title gold-text">${esc(L3t(C.title))}</div><div class="res-sub">${esc(inp.name)} · ${dt}</div>
+      <div class="key-nums">${R.key.map(([lab, n]) => `<div class="kn"><b>${n}</b><span>${esc(L3t(lab))}</span></div>`).join("")}</div>
+      <div class="row noprint" style="justify-content:center;margin-top:14px"><button class="btn small" onclick="window.print()">${t("pdf")}</button></div></div>
+    ${R.blocks.map(b => `<div class="card res-block"><h2 class="gold-text">${esc(L3t(b.h))}</h2>
+      ${b.note && C.healthNote ? `<p class="muted" style="font-size:14px">${esc(L3t(C.healthNote))}</p>` : ""}
+      ${b.items.map(i => `<div class="res-item"><div class="res-num">${i.n}</div><div class="res-txt">${i.lab ? `<div class="res-lab">${esc(L3t(i.lab))}</div>` : ""}<div class="article">${textHtml(calcText(C, i.s, i.n))}</div></div></div>`).join("")}</div>`).join("")}
+    <p class="muted" style="text-align:center;font-size:12px">${t("textBy")}</p>`;
+  out.scrollIntoView({ behavior:"smooth", block:"start" });
 }
 
 /* ========= Мои расчёты ========= */
@@ -593,8 +694,9 @@ async function renderCalcs(m){
   const list = data || [];
   if (!list.length) return m.innerHTML = `<div class="card empty"><div class="big-ic">${IC.layers}</div><p>${t("noCalcs")}</p></div>`;
   const d = x => x ? new Date(x).toLocaleDateString(S.lang === "kz" ? "kk-KZ" : "ru-RU") : "";
-  m.innerHTML = `<div class="card table-wrap"><table class="list"><tr><th>${t("calcDate")}</th><th>${t("calcWord")}</th><th>${t("calcClient")}</th><th>${t("calcBirth")}</th></tr>
-    ${list.map(x => `<tr><td>${d(x.created_at)}</td><td>${esc(x.calculator)}</td><td>${esc(x.client_name || "")}</td><td>${d(x.birth_date)}</td></tr>`).join("")}</table></div>`;
+  const cname = id => { const c = CALC_LIST.find(x => x.id === id); return c ? L3t(c.title) : id; };
+  m.innerHTML = `<div class="card table-wrap"><table class="list"><tr><th>${t("calcDate")}</th><th>${t("calcWord")}</th><th>${t("calcClient")}</th><th>${t("calcBirth")}</th><th></th></tr>
+    ${list.map(x => `<tr><td>${d(x.created_at)}</td><td>${esc(cname(x.calculator))}</td><td>${esc(x.client_name || "")}</td><td>${d(x.birth_date)}</td><td><button class="btn small" onclick="go('calc/${esc(x.calculator)}/${x.id}')">${t("openCalc")}</button></td></tr>`).join("")}</table></div>`;
 }
 
 /* ========= Чат-бот ========= */
@@ -645,14 +747,18 @@ function videoEmbed(url){
 }
 function textHtml(src){
   if (!src) return "";
-  const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
-  return src.replace(/\r/g, "").split(/\n{2,}/).map(block => {
-    const lines = block.split("\n");
-    if (lines.every(l => /^\s*-\s+/.test(l))) return "<ul>" + lines.map(l => "<li>" + inline(l.replace(/^\s*-\s+/, "")) + "</li>").join("") + "</ul>";
-    return lines.map(l => /^##\s+/.test(l) ? "<h3>" + inline(l.replace(/^##\s+/, "")) + "</h3>" : null).every(x => x)
-      ? lines.map(l => "<h3>" + inline(l.replace(/^##\s+/, "")) + "</h3>").join("")
-      : "<p>" + lines.map(l => /^##\s+/.test(l) ? "</p><h3>" + inline(l.replace(/^##\s+/, "")) + "</h3><p>" : inline(l)).join("<br>") + "</p>";
-  }).join("").replace(/<p><\/p>/g, "").replace(/<p><br>/g, "<p>");
+  const inline = x => esc(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  let html = "", para = [], list = [];
+  const flushP = () => { if (para.length) { html += "<p>" + para.map(inline).join("<br>") + "</p>"; para = []; } };
+  const flushL = () => { if (list.length) { html += "<ul>" + list.map(x => "<li>" + inline(x) + "</li>").join("") + "</ul>"; list = []; } };
+  src.replace(/\r/g, "").split("\n").forEach(line => {
+    if (/^\s*$/.test(line)) { flushP(); flushL(); }
+    else if (/^##\s+/.test(line)) { flushP(); flushL(); html += "<h3>" + inline(line.replace(/^##\s+/, "")) + "</h3>"; }
+    else if (/^\s*-\s+/.test(line)) { flushP(); list.push(line.replace(/^\s*-\s+/, "")); }
+    else { flushL(); para.push(line); }
+  });
+  flushP(); flushL();
+  return html;
 }
 async function renderMaterial(m, id){
   const { data:x } = await sb.from(P + "_materials").select("*").eq("id", id).maybeSingle();
