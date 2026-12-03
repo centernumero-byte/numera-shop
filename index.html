@@ -17,6 +17,7 @@
 <script src="calc-forecast.js?v=20261203"></script>
 <script src="calc-events.js?v=20261203"></script>
 <script src="calc-archetypes.js?v=20261203"></script>
+<script src="calc-square.js?v=20261203b"></script>
 <style>
 /* Тема «Чёрный и шампань-золото» — одна для всех языков */
 :root, html[data-lang="ru"], html[data-lang="kz"], html[data-lang="uz"], html[data-lang="uzl"] {
@@ -319,7 +320,7 @@ const sb = supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseKey);
 /* ========= Тексты интерфейса ========= */
 const I18N = {
   ru: {
-    soonBadge:"Скоро", fName:"Имя", fDate:"Дата рождения", fYear:"Интересующий год", fMonth:"Интересующий месяц", calcBtn:"Рассчитать", newCalc:"Новый расчёт", pdf:"Скачать PDF", keyNums:"Главные числа", needName:"Впишите имя и дату рождения.", openCalc:"Открыть", months:"Январь,Февраль,Март,Апрель,Май,Июнь,Июль,Август,Сентябрь,Октябрь,Ноябрь,Декабрь", textBy:"Текст — Numera Shop",
+    soonBadge:"Скоро", fName:"Имя", fLName:"Фамилия", fMName:"Отчество (если есть)", fAlpha:"Алфавит имени", alphaRu:"Русский", alphaKz:"Казахский", alphaEn:"Английский", needFio:"Впишите имя и фамилию.", fDate:"Дата рождения", fYear:"Интересующий год", fMonth:"Интересующий месяц", calcBtn:"Рассчитать", newCalc:"Новый расчёт", pdf:"Скачать PDF", keyNums:"Главные числа", needName:"Впишите имя и дату рождения.", openCalc:"Открыть", months:"Январь,Февраль,Март,Апрель,Май,Июнь,Июль,Август,Сентябрь,Октябрь,Ноябрь,Декабрь", textBy:"Текст — Numera Shop",
     calculators:"Калькуляторы", manuals:"Методические пособия", myCalcs:"Мои расчёты", chatbot:"Чат-бот", calcWord:"Калькулятор", welcomeShop:"Добро пожаловать в Numera Shop!", calcsSoon:"Калькуляторы скоро появятся здесь.", noCalcs:"Здесь будут сохраняться ваши расчёты. Каждый расчёт можно будет открыть снова и скачать.", calcDate:"Дата", calcClient:"Имя", calcBirth:"Дата рождения", download:"Скачать", open:"Открыть", botSell:"Продажа калькуляторов", botCalc:"Расчёты по дате рождения", botSellAll:"Общий бот на все калькуляторы", botSellAllT:"Один бот продаёт все калькуляторы платформы.", botCalcAll:"Общий бот на все расчёты", botCalcAllT:"Один бот делает расчёты по дате рождения по всем калькуляторам.", botOne:"Отдельные боты на каждый калькулятор", botOneT:"Появятся, когда будут готовы калькуляторы.", soon:"Скоро", botIntro:"Здесь вы сможете настроить своего чат-бота в Telegram: выбрать калькулятор, указать свою цену и способ оплаты.", myAccess:"Мой доступ", accOpenForever:"Доступ открыт бессрочно.", accOpenUntil:"Доступ открыт до", accClosed:"Доступ пока не открыт. Обратитесь к администратору.",
     loginTitle:"Вход в платформу", email:"Email", password:"Пароль", password2:"Повторите пароль", enter:"Войти", forgot:"Забыли пароль?", or:"или",
     registerBtn:"Зарегистрироваться", register:"Регистрация", haveAccount:"← Вернуться ко входу", resetTitle:"Восстановление пароля", sendLink:"Отправить ссылку",
@@ -345,7 +346,7 @@ const I18N = {
     newPw:"Новый пароль (минимум 6 символов):"
   },
   kz: {
-    soonBadge:"Жақында", fName:"Аты", fDate:"Туған күні", fYear:"Қызықтыратын жыл", fMonth:"Қызықтыратын ай", calcBtn:"Есептеу", newCalc:"Жаңа есептеу", pdf:"PDF жүктеу", keyNums:"Негізгі сандар", needName:"Аты мен туған күнін жазыңыз.", openCalc:"Ашу", months:"Қаңтар,Ақпан,Наурыз,Сәуір,Мамыр,Маусым,Шілде,Тамыз,Қыркүйек,Қазан,Қараша,Желтоқсан", textBy:"Мәтін — Numera Shop",
+    soonBadge:"Жақында", fName:"Аты", fLName:"Тегі", fMName:"Әкесінің аты (болса)", fAlpha:"Есім әліпбиі", alphaRu:"Орыс", alphaKz:"Қазақ", alphaEn:"Ағылшын", needFio:"Аты мен тегін жазыңыз.", fDate:"Туған күні", fYear:"Қызықтыратын жыл", fMonth:"Қызықтыратын ай", calcBtn:"Есептеу", newCalc:"Жаңа есептеу", pdf:"PDF жүктеу", keyNums:"Негізгі сандар", needName:"Аты мен туған күнін жазыңыз.", openCalc:"Ашу", months:"Қаңтар,Ақпан,Наурыз,Сәуір,Мамыр,Маусым,Шілде,Тамыз,Қыркүйек,Қазан,Қараша,Желтоқсан", textBy:"Мәтін — Numera Shop",
     calculators:"Калькуляторлар", manuals:"Әдістемелік құралдар", myCalcs:"Менің есептеулерім", chatbot:"Чат-бот", calcWord:"Калькулятор", welcomeShop:"Numera Shop-қа қош келдіңіз!", calcsSoon:"Калькуляторлар жақында осында пайда болады.", noCalcs:"Мұнда сіздің есептеулеріңіз сақталады. Әр есептеуді қайта ашып, жүктеп алуға болады.", calcDate:"Күні", calcClient:"Аты", calcBirth:"Туған күні", download:"Жүктеу", open:"Ашу", botSell:"Калькуляторларды сату", botCalc:"Туған күн бойынша есептеулер", botSellAll:"Барлық калькуляторларға ортақ бот", botSellAllT:"Бір бот платформаның барлық калькуляторын сатады.", botCalcAll:"Барлық есептеулерге ортақ бот", botCalcAllT:"Бір бот барлық калькуляторлар бойынша туған күнге есептеу жасайды.", botOne:"Әр калькуляторға жеке бот", botOneT:"Калькуляторлар дайын болғанда пайда болады.", soon:"Жақында", botIntro:"Мұнда Telegram-дағы өз чат-ботыңызды баптай аласыз: калькуляторды таңдап, өз бағаңыз бен төлем тәсілін көрсетесіз.", myAccess:"Менің қолжетімділігім", accOpenForever:"Қолжетімділік мерзімсіз ашық.", accOpenUntil:"Қолжетімділік ашық, дейін:", accClosed:"Қолжетімділік әлі ашылмаған. Әкімшіге хабарласыңыз.",
     loginTitle:"Платформаға кіру", email:"Email", password:"Құпиясөз", password2:"Құпиясөзді қайталаңыз", enter:"Кіру", forgot:"Құпиясөзді ұмыттыңыз ба?", or:"немесе",
     registerBtn:"Тіркелу", register:"Тіркелу", haveAccount:"← Кіруге оралу", resetTitle:"Құпиясөзді қалпына келтіру", sendLink:"Сілтеме жіберу",
@@ -371,7 +372,7 @@ const I18N = {
     newPw:"Жаңа құпиясөз (кемінде 6 таңба):"
   },
   uz: {
-    soonBadge:"Тез орада", fName:"Исм", fDate:"Туғилган сана", fYear:"Қизиқтирган йил", fMonth:"Қизиқтирган ой", calcBtn:"Ҳисоблаш", newCalc:"Янги ҳисоб", pdf:"PDF юклаб олиш", keyNums:"Асосий сонлар", needName:"Исм ва туғилган санани киритинг.", openCalc:"Очиш", months:"Январь,Февраль,Март,Апрель,Май,Июнь,Июль,Август,Сентябрь,Октябрь,Ноябрь,Декабрь", textBy:"Матн — Numera Shop",
+    soonBadge:"Тез орада", fName:"Исм", fLName:"Фамилия", fMName:"Отасининг исми (бўлса)", fAlpha:"Исм алифбоси", alphaRu:"Рус", alphaKz:"Қозоқ", alphaEn:"Инглиз", needFio:"Исм ва фамилияни киритинг.", fDate:"Туғилган сана", fYear:"Қизиқтирган йил", fMonth:"Қизиқтирган ой", calcBtn:"Ҳисоблаш", newCalc:"Янги ҳисоб", pdf:"PDF юклаб олиш", keyNums:"Асосий сонлар", needName:"Исм ва туғилган санани киритинг.", openCalc:"Очиш", months:"Январь,Февраль,Март,Апрель,Май,Июнь,Июль,Август,Сентябрь,Октябрь,Ноябрь,Декабрь", textBy:"Матн — Numera Shop",
     calculators:"Калькуляторлар", manuals:"Услубий қўлланмалар", myCalcs:"Менинг ҳисобларим", chatbot:"Чат-бот", calcWord:"Калькулятор", welcomeShop:"Numera Shop’га хуш келибсиз!", calcsSoon:"Калькуляторлар тез орада шу ерда пайдо бўлади.", noCalcs:"Бу ерда ҳисобларингиз сақланади. Ҳар бир ҳисобни қайта очиб, юклаб олиш мумкин бўлади.", calcDate:"Сана", calcClient:"Исм", calcBirth:"Туғилган сана", download:"Юклаб олиш", open:"Очиш", botSell:"Калькуляторлар савдоси", botCalc:"Туғилган сана бўйича ҳисоблар", botSellAll:"Барча калькуляторлар учун умумий бот", botSellAllT:"Битта бот платформанинг барча калькуляторларини сотади.", botCalcAll:"Барча ҳисоблар учун умумий бот", botCalcAllT:"Битта бот барча калькуляторлар бўйича туғилган санага ҳисоб қилади.", botOne:"Ҳар бир калькулятор учун алоҳида бот", botOneT:"Калькуляторлар тайёр бўлганда пайдо бўлади.", soon:"Тез орада", botIntro:"Бу ерда Telegram’даги ўз чат-ботингизни созлай оласиз: калькуляторни танлаб, ўз нархингиз ва тўлов усулини кўрсатасиз.", myAccess:"Менинг рухсатим", accOpenForever:"Рухсат муддатсиз очиқ.", accOpenUntil:"Рухсат очиқ, гача:", accClosed:"Рухсат ҳали очилмаган. Администраторга мурожаат қилинг.",
     loginTitle:"Платформага кириш", email:"Email", password:"Парол", password2:"Паролни такрорланг", enter:"Кириш", forgot:"Паролни унутдингизми?", or:"ёки",
     registerBtn:"Рўйхатдан ўтиш", register:"Рўйхатдан ўтиш", haveAccount:"← Киришга қайтиш", resetTitle:"Паролни тиклаш", sendLink:"Ҳавола юбориш",
@@ -653,6 +654,9 @@ function calcForm(C, inp){
     <div class="grid3">
       <div><label class="f">${t("fName")}</label><input id="cName" value="${esc(v.name || "")}" autocomplete="off"></div>
       <div><label class="f">${t("fDate")}</label><input id="cDate" type="date" min="1900-01-01" max="2099-12-31" value="${esc(v.date || "")}"></div>
+      ${f.includes("fio") ? `<div><label class="f">${t("fLName")}</label><input id="cLName" value="${esc(v.lname || "")}" autocomplete="off"></div>
+      <div><label class="f">${t("fMName")}</label><input id="cMName" value="${esc(v.mname || "")}" autocomplete="off"></div>
+      <div><label class="f">${t("fAlpha")}</label><select id="cAlpha">${["ru","kz","en"].map(a => `<option value="${a}" ${(v.alpha || "ru")===a?"selected":""}>${t("alpha" + a[0].toUpperCase() + a[1])}</option>`).join("")}</select></div>` : ""}
       ${f.includes("year") ? `<div><label class="f">${t("fYear")}</label><input id="cYear" type="number" min="1900" max="2100" value="${esc(v.iyear)}"></div>` : ""}
       ${f.includes("month") ? `<div><label class="f">${t("fMonth")}</label><select id="cMonth">${mon.map((x,i) => `<option value="${i+1}" ${Number(v.imonth)===i+1?"selected":""}>${x}</option>`).join("")}</select></div>` : ""}
     </div>
@@ -671,23 +675,26 @@ function readInput(C){
   const name = $("cName").value.trim(), date = $("cDate").value;
   if (!name || !/^\d{4}-\d{2}-\d{2}$/.test(date)) { const mm = $("cMsg"); mm.textContent = t("needName"); mm.className = "msg err"; return null; }
   const [y, mo, d] = date.split("-").map(Number);
-  return { name, date, day:d, month:mo, year:y, iyear:Number(($("cYear") || {}).value || new Date().getFullYear()), imonth:Number(($("cMonth") || {}).value || 1) };
+  const fio = C.fields.includes("fio");
+  const lname = fio ? $("cLName").value.trim() : "", mname = fio ? $("cMName").value.trim() : "", alpha = fio ? $("cAlpha").value : "";
+  if (fio && !lname) { const mm = $("cMsg"); mm.textContent = t("needFio"); mm.className = "msg err"; return null; }
+  return { name, lname, mname, alpha, date, day:d, month:mo, year:y, iyear:Number(($("cYear") || {}).value || new Date().getFullYear()), imonth:Number(($("cMonth") || {}).value || 1) };
 }
 async function runCalc(id){
   const C = NSCALC[id]; const inp = readInput(C); if (!inp) return;
   $("cMsg").textContent = "";
   showResult(C, inp);
-  await sb.from(P + "_calculations").insert({ user_id:S.user.id, calculator:id, client_name:inp.name, birth_date:inp.date, result:{ input:inp } });
+  await sb.from(P + "_calculations").insert({ user_id:S.user.id, calculator:id, client_name:[inp.lname, inp.name].filter(Boolean).join(" "), birth_date:inp.date, result:{ input:inp } });
 }
 function showResult(C, inp){
   const R = C.compute(inp), dt = `${String(inp.day).padStart(2,"0")}.${String(inp.month).padStart(2,"0")}.${inp.year}`;
   const out = $("calcOut"); if (!out) return;
-  out.innerHTML = `<div class="res-head card"><div class="res-title gold-text">${esc(L3t(C.title))}</div><div class="res-sub">${esc(inp.name)} · ${dt}</div>
+  out.innerHTML = `<div class="res-head card"><div class="res-title gold-text">${esc(L3t(C.title))}</div><div class="res-sub">${esc([inp.lname, inp.name, inp.mname].filter(Boolean).join(" "))} · ${dt}</div>
       <div class="key-nums">${R.key.map(([lab, n]) => `<div class="kn"><b>${n}</b><span>${esc(L3t(lab))}</span></div>`).join("")}</div>
       <div class="row noprint" style="justify-content:center;margin-top:14px"><button class="btn small" onclick="window.print()">${t("pdf")}</button></div></div>
     ${R.blocks.map(b => `<div class="card res-block"><h2 class="gold-text">${esc(L3t(b.h))}</h2>
       ${b.intro ? `<p class="muted" style="font-size:14px">${esc(L3t(b.intro))}</p>` : ""}
-      ${b.table ? `<div class="table-wrap" style="margin:6px 0 10px"><table class="list calc-tbl"><tr>${b.table.head.map((h,j) => `<th${j ? ' style="text-align:center"' : ""}>${esc(L3t(h))}</th>`).join("")}</tr>${b.table.rows.map(r => `<tr>${r.map((c,j) => `<td${j ? ' style="text-align:center"' : ""}>${esc(typeof c === "object" ? L3t(c) : String(c))}</td>`).join("")}</tr>`).join("")}</table></div>` : ""}
+      ${b.table ? `<div class="table-wrap" style="margin:6px 0 10px"><table class="list calc-tbl">${b.table.head.some(h => L3t(h)) ? "" : "<!--nohead-->"}<tr${b.table.head.some(h => L3t(h)) ? "" : ' style="display:none"'}>${b.table.head.map((h,j) => `<th${j ? ' style="text-align:center"' : ""}>${esc(L3t(h))}</th>`).join("")}</tr>${b.table.rows.map(r => `<tr>${r.map((c,j) => `<td${(j || !b.table.head.some(h => L3t(h))) ? ' style="text-align:center;font-size:18px"' : ""}>${esc(typeof c === "object" ? L3t(c) : String(c))}</td>`).join("")}</tr>`).join("")}</table></div>` : ""}
       ${b.note && C.healthNote ? `<p class="muted" style="font-size:14px">${esc(L3t(C.healthNote))}</p>` : ""}
       ${b.items.map(i => `<div class="res-item"><div class="res-num">${i.n}</div><div class="res-txt">${i.lab ? `<div class="res-lab">${esc(L3t(i.lab))}</div>` : ""}<div class="article">${textHtml(calcText(C, i.s, i.n))}</div></div></div>`).join("")}</div>`).join("")}
     <p class="muted" style="text-align:center;font-size:12px">${t("textBy")}</p>`;
