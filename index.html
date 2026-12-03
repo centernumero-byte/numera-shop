@@ -833,8 +833,8 @@ function renderBot(m, tab, item){
   }
   setTitle(tabTitle);
   m.innerHTML = `<button class="btn small ghost" onclick="go('bot')">${t("manBack")}</button>
-    <div class="calc-grid" style="margin-top:14px">${card(IC.bot, t("botAll5"), t("botWord"), `bot/${tab}/all`, tabTitle)}</div>
-    <div class="calc-grid" style="margin-top:14px">${CALC_LIST.map(c => card(CIC[c.id], c.title[S.lang] || c.title.ru, t("botWord"), `bot/${tab}/${c.id}`, t(tab === "sell" ? "botSellOne" : "botCalcOne"))).join("")}</div>`;
+    <div class="calc-grid" style="margin-top:14px">${CALC_LIST.map(c => card(CIC[c.id], c.title[S.lang] || c.title.ru, t("botWord"), `bot/${tab}/${c.id}`, t(tab === "sell" ? "botSellOne" : "botCalcOne"))).join("")}</div>
+    <div class="calc-grid" style="margin-top:14px">${card(IC.bot, t("botAll5"), t("botWord"), `bot/${tab}/all`, tabTitle)}</div>`;
 }
 
 /* ========= Раздел ========= */
