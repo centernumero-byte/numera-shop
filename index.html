@@ -197,6 +197,62 @@ h3.sub { font-size:14px; letter-spacing:1px; text-transform:uppercase; color:var
   .modal-bg { padding:8px; align-items:flex-end; } .modal { padding:18px 14px; max-height:90vh; }
 }
 @media (max-width:420px){ .tiles { grid-template-columns:1fr; } }
+
+/* ===== Numera Shop: оформление как на макете ===== */
+body { background:#050403 !important; }
+.platform { position:relative; }
+.sidebar { position:relative; overflow:hidden; background:linear-gradient(180deg,#0d0a06 0%,#060504 100%) !important; border-color:rgba(207,169,104,.35) !important; }
+.main { position:relative; overflow:hidden; background:radial-gradient(ellipse at 70% -10%, rgba(214,170,90,.20), transparent 45%), linear-gradient(160deg,#0b0906,#050403) !important; border-color:rgba(207,169,104,.35) !important; }
+.wave { position:absolute; pointer-events:none; z-index:0; opacity:.9; }
+.sidebar > *:not(.wave), .main > *:not(.wave) { position:relative; z-index:1; }
+.sidebar { width:320px !important; }
+@media (max-width:860px){ .sidebar { width:100% !important; } }
+.logo { margin-bottom:28px; }
+.ns-logo { width:170px; height:170px; margin:0 auto 4px; display:block; filter:drop-shadow(0 0 18px rgba(240,200,120,.35)); }
+.logo-symbol { display:none !important; }
+.logo-title { font-family:"Cormorant Garamond","PT Serif",Georgia,serif !important; font-weight:600 !important; font-size:44px !important; letter-spacing:3px !important; line-height:1;
+  background:linear-gradient(180deg,#fff0c8 0%,#e9c987 45%,#b8873f 100%); -webkit-background-clip:text; background-clip:text; color:transparent !important; text-shadow:none; }
+.logo-subtitle { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:4px !important; font-family:"Cormorant Garamond","PT Serif",Georgia,serif; font-weight:600; font-size:34px !important; letter-spacing:4px !important;
+  color:#e3c283 !important; }
+.logo-subtitle::before, .logo-subtitle::after { content:""; width:34px; height:1px; background:linear-gradient(90deg,transparent,#d9b46e,transparent); }
+.nav { gap:8px !important; }
+.nav-item { font-size:17px !important; color:#f3ece0 !important; min-height:52px !important; padding:10px 16px !important; border-radius:14px !important; gap:14px !important; }
+.nav-item:hover { background:rgba(214,170,90,.10) !important; border-color:rgba(214,170,90,.30) !important; }
+.nav-item.active { color:#fff8ea !important; background:linear-gradient(90deg,#c99a55 0%,#e2bd7c 45%,#a8783a 100%) !important; border-color:#f0d39a !important; box-shadow:0 0 18px rgba(226,189,124,.45), inset 0 1px 0 rgba(255,255,255,.35) !important; text-shadow:0 1px 2px rgba(60,35,5,.5); }
+.nav-icon { width:34px !important; min-width:34px !important; color:#e2bd7c; }
+.nav-item.active .nav-icon { color:#fff8ea; }
+.nav-icon svg { width:30px; height:30px; display:block; }
+.nav .logout { color:#f3ece0 !important; }
+.topbar h1, .gold-text { font-family:"Cormorant Garamond","PT Serif",Georgia,serif !important; font-weight:600 !important;
+  background:linear-gradient(180deg,#fff0c8 0%,#e9c987 45%,#b8873f 100%); -webkit-background-clip:text; background-clip:text; color:transparent !important; }
+.topbar h1 { font-size:40px !important; }
+.shop-hero { text-align:center; margin:0 0 26px; }
+.shop-hero h2 { font-size:52px; margin:0 0 6px; line-height:1.1; }
+.shop-hero p { font-size:20px; color:#f3ece0; margin:0; }
+.card, .calc-card, .bot-row { border-color:rgba(214,170,90,.45) !important; }
+.calc-card { background:radial-gradient(circle at 50% 25%, rgba(214,170,90,.18), transparent 60%), linear-gradient(160deg,#120e08,#070605) !important; box-shadow:inset 0 0 22px rgba(214,170,90,.08); }
+.calc-card .ct { font-size:30px !important; background:linear-gradient(180deg,#fff0c8,#e2bd7c 55%,#b8873f); -webkit-background-clip:text; background-clip:text; color:transparent !important; }
+@media (max-width:860px){
+  .ns-logo { width:64px; height:64px; margin:0; }
+  .logo-title { font-size:26px !important; } .logo-subtitle { font-size:18px !important; }
+  .logo-subtitle::before, .logo-subtitle::after { width:16px; }
+  .shop-hero h2 { font-size:32px; } .shop-hero p { font-size:16px; }
+  .topbar h1 { font-size:28px !important; }
+}
+
+.big-ic { color:#e2bd7c; display:inline-block; filter:drop-shadow(0 0 10px rgba(240,200,120,.45)); }
+.big-ic svg { width:58px; height:58px; }
+.calc-card .ci { color:#e2bd7c; } .calc-card .ci svg { width:70px; height:70px; }
+.bot-row .bi { color:#e2bd7c; } .bot-row .bi svg { width:34px; height:34px; display:block; }
+.card.empty { text-align:center; }
+/* Блеск золота */
+@keyframes nsShine { 0% { background-position:200% 0; } 100% { background-position:-200% 0; } }
+.logo-title, .shop-hero h2, .topbar h1 { background-image:linear-gradient(100deg,#b8873f 0%,#e9c987 30%,#fff7dc 45%,#e9c987 60%,#b8873f 100%) !important; background-size:200% 100% !important; animation:nsShine 6s linear infinite; }
+.nav-item.active { background-size:200% 100% !important; background-image:linear-gradient(100deg,#a8783a 0%,#d9ad66 30%,#f6dca3 45%,#d9ad66 60%,#a8783a 100%) !important; animation:nsShine 7s linear infinite; }
+@keyframes nsGlow { 0%,100% { filter:drop-shadow(0 0 12px rgba(240,200,120,.30)); } 50% { filter:drop-shadow(0 0 26px rgba(255,220,150,.65)); } }
+.ns-logo { animation:nsGlow 4s ease-in-out infinite; }
+.ns-spark { animation:nsTw 3s ease-in-out infinite; } .ns-spark:nth-child(2n){ animation-delay:1.2s; } .ns-spark:nth-child(3n){ animation-delay:2s; }
+@keyframes nsTw { 0%,100% { opacity:.2; } 50% { opacity:1; } }
 </style>
 </head>
 <body>
@@ -237,7 +293,7 @@ const I18N = {
     home:"Главная", favorites:"Избранное", access:"Доступ", welcome:"Добро пожаловать", welcomeText:"Выберите раздел в меню слева.",
     noAccessTitle:"Доступ пока закрыт", noAccessText:"Разделы откроются, когда администратор предоставит вам доступ. Обратитесь к администратору.",
     folders:"Разделы", materials:"Материалы", emptySec:"Материалы появятся здесь совсем скоро.", noFav:"Здесь будут материалы, которые вы отметите звёздочкой.",
-    addFolder:"+ Папка", addMat:"+ Материал", editSec:"✏️ Раздел", delSec:"🗑 Удалить раздел", edit:"✏️ Изменить", del:"Удалить", save:"Сохранить", cancel:"Отмена", close:"Закрыть",
+    addFolder:"+ Папка", addMat:"+ Материал", editSec:"Раздел", delSec:"Удалить раздел", edit:"Изменить", del:"Удалить", save:"Сохранить", cancel:"Отмена", close:"Закрыть",
     titleRu:"Название (рус)", titleKz:"Название (қаз)", titleUz:"Название (ўзб)", introRu:"Описание (рус)", introKz:"Описание (қаз)", introUz:"Описание (ўзб)",
     bodyRu:"Текст (рус)", bodyKz:"Текст (қаз)", bodyUz:"Текст (ўзб)", icon:"Значок (эмодзи)", order:"Порядок", video:"Ссылка на видео (YouTube, Vimeo, Google Диск)",
     image:"Ссылка на картинку", source:"Источник (книга, автор)", published:"Опубликовано (видно ученикам)", draft:"черновик",
@@ -262,7 +318,7 @@ const I18N = {
     home:"Басты бет", favorites:"Таңдаулылар", access:"Қолжетімділік", welcome:"Қош келдіңіз", welcomeText:"Сол жақтағы мәзірден бөлімді таңдаңыз.",
     noAccessTitle:"Қолжетімділік әзірге жабық", noAccessText:"Әкімші қолжетімділік бергенде бөлімдер ашылады. Әкімшіге хабарласыңыз.",
     folders:"Бөлімдер", materials:"Материалдар", emptySec:"Материалдар жақында осында пайда болады.", noFav:"Жұлдызшамен белгілеген материалдарыңыз осында болады.",
-    addFolder:"+ Папка", addMat:"+ Материал", editSec:"✏️ Бөлім", delSec:"🗑 Бөлімді жою", edit:"✏️ Өзгерту", del:"Жою", save:"Сақтау", cancel:"Болдырмау", close:"Жабу",
+    addFolder:"+ Папка", addMat:"+ Материал", editSec:"Бөлім", delSec:"Бөлімді жою", edit:"Өзгерту", del:"Жою", save:"Сақтау", cancel:"Болдырмау", close:"Жабу",
     titleRu:"Атауы (орыс)", titleKz:"Атауы (қаз)", titleUz:"Атауы (өзб)", introRu:"Сипаттама (орыс)", introKz:"Сипаттама (қаз)", introUz:"Сипаттама (өзб)",
     bodyRu:"Мәтін (орыс)", bodyKz:"Мәтін (қаз)", bodyUz:"Мәтін (өзб)", icon:"Белгі (эмодзи)", order:"Реті", video:"Бейне сілтемесі (YouTube, Vimeo, Google Диск)",
     image:"Сурет сілтемесі", source:"Дереккөз (кітап, автор)", published:"Жарияланды (шәкірттерге көрінеді)", draft:"жоба",
@@ -287,7 +343,7 @@ const I18N = {
     home:"Бош саҳифа", favorites:"Сараланганлар", access:"Рухсат", welcome:"Хуш келибсиз", welcomeText:"Чапдаги менюдан бўлимни танланг.",
     noAccessTitle:"Рухсат ҳозирча ёпиқ", noAccessText:"Администратор рухсат берганда бўлимлар очилади. Администраторга мурожаат қилинг.",
     folders:"Бўлимлар", materials:"Материаллар", emptySec:"Материаллар тез орада шу ерда пайдо бўлади.", noFav:"Юлдузча билан белгилаган материалларингиз шу ерда бўлади.",
-    addFolder:"+ Папка", addMat:"+ Материал", editSec:"✏️ Бўлим", delSec:"🗑 Бўлимни ўчириш", edit:"✏️ Ўзгартириш", del:"Ўчириш", save:"Сақлаш", cancel:"Бекор қилиш", close:"Ёпиш",
+    addFolder:"+ Папка", addMat:"+ Материал", editSec:"Бўлим", delSec:"Бўлимни ўчириш", edit:"Ўзгартириш", del:"Ўчириш", save:"Сақлаш", cancel:"Бекор қилиш", close:"Ёпиш",
     titleRu:"Номи (рус)", titleKz:"Номи (қозоқ)", titleUz:"Номи (ўзб)", introRu:"Тавсиф (рус)", introKz:"Тавсиф (қозоқ)", introUz:"Тавсиф (ўзб)",
     bodyRu:"Матн (рус)", bodyKz:"Матн (қозоқ)", bodyUz:"Матн (ўзб)", icon:"Белги (эмодзи)", order:"Тартиб", video:"Видео ҳаволаси (YouTube, Vimeo, Google Диск)",
     image:"Расм ҳаволаси", source:"Манба (китоб, муаллиф)", published:"Эълон қилинган (шогирдларга кўринади)", draft:"қоралама",
@@ -329,13 +385,43 @@ function setLang(l){
 }
 function langDrop(){
   const opts = ["kz","ru"].concat(canUz() ? ["uz"] : []);
-  return `<div class="lang" id="langBox"><button class="lang-btn" onclick="event.stopPropagation();$('langMenu').classList.toggle('hidden')">🌐 ${LANG_SHORT[S.lang]} ▾</button>
+  return `<div class="lang" id="langBox"><button class="lang-btn" onclick="event.stopPropagation();$('langMenu').classList.toggle('hidden')">${LANG_SHORT[S.lang]} ▾</button>
     <div class="lang-menu hidden" id="langMenu">${opts.map(l => `<button class="${S.lang===l?'on':''}" onclick="setLang('${l}')">${LANG_FULL[l]}</button>`).join("")}</div></div>`;
 }
 function closeLang(){ const m = $("langMenu"); if (m) m.classList.add("hidden"); }
 document.addEventListener("click", closeLang);
 
-function logoHtml(){ return `<div class="logo"><div class="logo-symbol">${CONFIG.logoSymbol}</div><div><div class="logo-title">${esc(CONFIG.logoTitle[S.lang])}</div><div class="logo-subtitle">${esc(CONFIG.logoSubtitle[S.lang])}</div></div></div>`; }
+
+/* ========= Золотые значки и логотип ========= */
+const IC = {
+  calc:`<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="20" height="24" rx="3"/><rect x="9.5" y="7.5" width="13" height="5" rx="1"/><path d="M11 17h.01M16 17h.01M21 17h.01M11 21.5h.01M16 21.5h.01M21 21.5v3M11 25.5h.01M16 25.5h.01"/></svg>`,
+  book:`<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M16 9c-3-2.2-7-2.8-12-2.2v17c5-.6 9 0 12 2.2 3-2.2 7-2.8 12-2.2v-17C23 6.2 19 6.8 16 9z"/><path d="M16 9v17"/></svg>`,
+  layers:`<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M16 4 4 10.5 16 17l12-6.5L16 4z"/><path d="M4 16l12 6.5L28 16"/><path d="M4 21.5 16 28l12-6.5"/></svg>`,
+  bot:`<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4v4"/><circle cx="16" cy="3.5" r="1.2"/><rect x="6" y="8" width="20" height="16" rx="6"/><circle cx="12" cy="15" r="1.8"/><circle cx="20" cy="15" r="1.8"/><path d="M12.5 20c2 1.3 5 1.3 7 0M3 14v5M29 14v5"/></svg>`,
+  gem:`<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M9 6h14l5 7-12 14L4 13l5-7z"/><path d="M4 13h24M12.5 6 11 13l5 14 5-14-1.5-7"/></svg>`,
+  install:`<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="14" height="26" rx="3"/><path d="M16 9v10M12 15l4 4 4-4M14 25.5h4"/></svg>`,
+  lock:`<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="7" y="14" width="18" height="14" rx="3"/><path d="M11 14v-4a5 5 0 0 1 10 0v4M16 20v3"/></svg>`,
+  exit:`<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5H7a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h6"/><path d="M14 16h14M23 11l5 5-5 5"/></svg>`
+};
+function nsLogo(){
+  const P2 = [[90,26,"1"],[136,44,"3"],[152,90,"6"],[134,135,"5"],[90,154,"4"],[46,135,"8"],[28,90,"7"],[44,44,"2"]];
+  const lines = [[0,4],[1,6],[2,7],[3,5],[0,3],[1,5],[2,4],[6,0],[7,3],[4,1]];
+  return `<svg class="ns-logo" viewBox="0 0 180 180"><defs>
+    <linearGradient id="nsG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2cc"/><stop offset=".5" stop-color="#e9c987"/><stop offset="1" stop-color="#b8873f"/></linearGradient>
+    <radialGradient id="nsR" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffdf9a" stop-opacity=".35"/><stop offset="1" stop-color="#ffdf9a" stop-opacity="0"/></radialGradient>
+    <filter id="nsF"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <circle cx="90" cy="90" r="88" fill="url(#nsR)"/>
+    <circle cx="90" cy="90" r="78" fill="none" stroke="url(#nsG)" stroke-width="1.2" opacity=".8"/>
+    <circle cx="90" cy="90" r="50" fill="none" stroke="#e9c987" stroke-width=".6" opacity=".45"/>
+    <g stroke="#e9c987" stroke-width=".6" opacity=".45">${lines.map(([a,b]) => `<line x1="${P2[a][0]}" y1="${P2[a][1]}" x2="${P2[b][0]}" y2="${P2[b][1]}"/>`).join("")}</g>
+    <g fill="#fff3cf">${P2.map(([x,y]) => `<circle class="ns-spark" cx="${x}" cy="${y}" r="1.6"/>`).join("")}${[[66,62],[118,60],[70,118],[112,122],[90,48],[58,92],[124,94]].map(([x,y]) => `<path class="ns-spark" d="M${x} ${y-4}L${x+1} ${y-1}L${x+4} ${y}L${x+1} ${y+1}L${x} ${y+4}L${x-1} ${y+1}L${x-4} ${y}L${x-1} ${y-1}Z"/>`).join("")}</g>
+    <g font-family="Cormorant Garamond, PT Serif, Georgia, serif" font-weight="700" font-size="24" fill="url(#nsG)" text-anchor="middle" filter="url(#nsF)">${P2.map(([x,y,n]) => `<text x="${x}" y="${y+8}">${n}</text>`).join("")}</g>
+    <text x="90" y="123" font-family="Cormorant Garamond, PT Serif, Georgia, serif" font-weight="700" font-size="96" fill="url(#nsG)" text-anchor="middle" filter="url(#nsF)">9</text></svg>`;
+}
+function waveSvg(cls, style){ return `<svg class="wave ${cls}" style="${style}" viewBox="0 0 600 200" preserveAspectRatio="none"><defs><linearGradient id="wg${cls}" x1="0" x2="1"><stop offset="0" stop-color="#e9c987" stop-opacity="0"/><stop offset=".5" stop-color="#ffd98f" stop-opacity=".9"/><stop offset="1" stop-color="#e9c987" stop-opacity="0"/></linearGradient></defs>
+  ${[0,6,12,18,24].map(d => `<path d="M0 ${150-d} C150 ${60-d}, 330 ${210-d}, 600 ${70-d}" fill="none" stroke="url(#wg${cls})" stroke-width="${d?0.6:1.6}" opacity="${d?0.5:1}"/>`).join("")}</svg>`; }
+
+function logoHtml(){ return `<div class="logo">${nsLogo()}<div><div class="logo-title">${esc(CONFIG.logoTitle[S.lang])}</div><div class="logo-subtitle">${esc(CONFIG.logoSubtitle[S.lang])}</div></div></div>`; }
 function footerHtml(){ const site = CONFIG.site ? ` · <a href="https://${esc(CONFIG.site)}" target="_blank" rel="noopener">${esc(CONFIG.site)}</a>` : "";
   return `<footer class="foot"><b>${esc(CONFIG.name[S.lang])}</b>${site}<br>© ${new Date().getFullYear()} · ${t("footer")}</footer>`; }
 
@@ -364,7 +450,7 @@ function renderAuth(){
     <button class="btn" onclick="doReset()">${t("sendLink")}</button><div class="msg" id="aMsg"></div>
     <button class="linkbtn" onclick="authView='login';renderAuth()">${t("haveAccount")}</button>`;
   $("app").innerHTML = `<div class="auth-lang">${langDrop()}</div><div class="auth"><div class="auth-card ${wide ? "wide" : ""}">
-    <div class="logo" style="display:block"><div class="logo-symbol">${CONFIG.logoSymbol}</div><div class="logo-title">${esc(CONFIG.logoTitle[S.lang])}</div><div class="logo-subtitle">${esc(CONFIG.logoSubtitle[S.lang])}</div></div>
+    <div class="logo" style="display:block">${nsLogo()}<div class="logo-title">${esc(CONFIG.logoTitle[S.lang])}</div><div class="logo-subtitle">${esc(CONFIG.logoSubtitle[S.lang])}</div></div>
     ${inner}</div></div>${footerHtml()}`;
 }
 function aMsg(text, ok){ const m = $("aMsg"); if (m){ m.textContent = text; m.className = "msg " + (ok ? "ok" : "err"); } }
@@ -456,20 +542,20 @@ function renderApp(){
   const root = activeRoot(), v = S.view.t;
   const item = (on, icon, label, h) => `<button class="nav-item ${on?'active':''}" onclick="go('${h}');$('sidebar').classList.remove('open')"><span class="nav-icon">${icon}</span> ${esc(label)}</button>`;
   $("app").innerHTML = `<div class="platform">
-    <aside class="sidebar" id="sidebar"><div class="side-head">${logoHtml()}<button class="burger" onclick="$('sidebar').classList.toggle('open')">☰</button></div>
-      <div class="nav">${item(v==="home" || (root && root===secBySlug("calculators")?.id), "🧮", t("calculators"), "")}
-        ${item(root && root===secBySlug("manuals")?.id, "📖", t("manuals"), "s/" + (secBySlug("manuals")?.id || ""))}
-        ${item(v==="calcs", "🗂️", t("myCalcs"), "calcs")}
-        ${item(v==="bot", "🤖", t("chatbot"), "bot")}
-        ${item(v==="access", "💎", t("access"), "access")}
-        <button class="nav-item" onclick="installApp()"><span class="nav-icon">📲</span> ${t("installApp")}</button>
-        <button class="nav-item logout" onclick="doLogout()"><span class="nav-icon">🚪</span> ${t("logout")}</button></div></aside>
-    <section class="main"><div class="topbar"><h1 id="pageTitle"></h1><div class="account"><span class="mail">${esc(S.user.email)}</span>${langDrop()}</div></div>
+    <aside class="sidebar" id="sidebar">${waveSvg("ws","left:-40px;bottom:10px;width:360px;height:140px")}<div class="side-head">${logoHtml()}<button class="burger" onclick="$('sidebar').classList.toggle('open')">☰</button></div>
+      <div class="nav">${item(v==="home" || (root && root===secBySlug("calculators")?.id), IC.calc, t("calculators"), "")}
+        ${item(root && root===secBySlug("manuals")?.id, IC.book, t("manuals"), "s/" + (secBySlug("manuals")?.id || ""))}
+        ${item(v==="calcs", IC.layers, t("myCalcs"), "calcs")}
+        ${item(v==="bot", IC.bot, t("chatbot"), "bot")}
+        ${item(v==="access", IC.gem, t("access"), "access")}
+        <button class="nav-item" onclick="installApp()"><span class="nav-icon">${IC.install}</span> ${t("installApp")}</button>
+        <button class="nav-item logout" onclick="doLogout()"><span class="nav-icon">${IC.exit}</span> ${t("logout")}</button></div></aside>
+    <section class="main">${waveSvg("wm","right:-60px;top:40px;width:620px;height:150px")}${waveSvg("wb","left:0;bottom:30px;width:100%;height:120px;opacity:.6")}<div class="topbar"><h1 id="pageTitle"></h1><div class="account"><span class="mail">${esc(S.user.email)}</span>${langDrop()}</div></div>
       <div id="main"><div class="empty">${t("loading")}</div></div>${footerHtml()}</section></div>`;
   renderMain();
 }
 function setTitle(x){ const h = $("pageTitle"); if (h) h.textContent = x; }
-function noAccessHtml(){ return `<div class="card empty"><div style="font-size:46px">🔒</div><h2>${t("noAccessTitle")}</h2><p>${t("noAccessText")}</p></div>`; }
+function noAccessHtml(){ return `<div class="card empty"><div class="big-ic">${IC.lock}</div><h2>${t("noAccessTitle")}</h2><p>${t("noAccessText")}</p></div>`; }
 function renderMain(){
   const m = $("main"); if (!m) return;
   const v = S.view;
@@ -491,13 +577,13 @@ function tilesHtml(list){
 }
 function renderHome(m){
   const cs = secBySlug("calculators");
-  setTitle(t("calculators"));
+  setTitle("");
   const list = cs ? kids(cs.id) : [];
-  m.innerHTML = `<div class="card" style="margin-bottom:18px;text-align:center"><h2 style="font-size:34px;margin-bottom:6px">${t("welcomeShop")}</h2><p class="intro" style="margin:0">${esc(CONFIG.welcome[S.lang] || CONFIG.welcome.ru)}</p></div>
+  m.innerHTML = `<div class="shop-hero"><h2 class="gold-text">${t("welcomeShop")}</h2><p>${esc(CONFIG.welcome[S.lang] || CONFIG.welcome.ru)}</p></div>
     ${S.hasAccess ? "" : noAccessHtml() + "<br>"}
     ${S.isAdmin && cs ? `<div class="admin-bar"><button class="btn small" onclick="secForm(null,'${cs.id}')">${t("addFolder")}</button><button class="btn small ghost" onclick="secForm('${cs.id}')">${t("editSec")}</button></div>` : ""}
-    ${list.length ? `<div class="calc-grid">${list.map(s => `<button class="calc-card" onclick="go('s/${s.id}')"><div class="ci">${esc(s.icon || "🔮")}</div><div class="ct">${esc(L(s,"title"))}${s.is_active ? "" : `<span class="draft">${t("draft")}</span>`}</div><div class="cf"><span>${t("calcWord")}</span><b>→</b></div></button>`).join("")}</div>`
-      : `<div class="card empty"><div style="font-size:46px">🧮</div><p>${t("calcsSoon")}</p></div>`}`;
+    ${list.length ? `<div class="calc-grid">${list.map(s => `<button class="calc-card" onclick="go('s/${s.id}')"><div class="ci">${s.icon && !/^\p{Extended_Pictographic}/u.test(s.icon) ? esc(s.icon) : IC.calc}</div><div class="ct">${esc(L(s,"title"))}${s.is_active ? "" : `<span class="draft">${t("draft")}</span>`}</div><div class="cf"><span>${t("calcWord")}</span><b>→</b></div></button>`).join("")}</div>`
+      : `<div class="card empty"><div class="big-ic">${IC.calc}</div><p>${t("calcsSoon")}</p></div>`}`;
 }
 
 /* ========= Мои расчёты ========= */
@@ -505,7 +591,7 @@ async function renderCalcs(m){
   m.innerHTML = `<div class="empty">${t("loading")}</div>`;
   const { data } = await sb.from(P + "_calculations").select("id,calculator,client_name,birth_date,created_at").eq("user_id", S.user.id).order("created_at", { ascending:false });
   const list = data || [];
-  if (!list.length) return m.innerHTML = `<div class="card empty"><div style="font-size:46px">🗂️</div><p>${t("noCalcs")}</p></div>`;
+  if (!list.length) return m.innerHTML = `<div class="card empty"><div class="big-ic">${IC.layers}</div><p>${t("noCalcs")}</p></div>`;
   const d = x => x ? new Date(x).toLocaleDateString(S.lang === "kz" ? "kk-KZ" : "ru-RU") : "";
   m.innerHTML = `<div class="card table-wrap"><table class="list"><tr><th>${t("calcDate")}</th><th>${t("calcWord")}</th><th>${t("calcClient")}</th><th>${t("calcBirth")}</th></tr>
     ${list.map(x => `<tr><td>${d(x.created_at)}</td><td>${esc(x.calculator)}</td><td>${esc(x.client_name || "")}</td><td>${d(x.birth_date)}</td></tr>`).join("")}</table></div>`;
@@ -515,10 +601,10 @@ async function renderCalcs(m){
 function renderBot(m, tab){
   const row = (icon, title, text) => `<div class="bot-row"><span class="bi">${icon}</span><span class="bt"><b>${title}</b><div class="muted" style="font-size:14px;margin-top:3px">${text}</div></span><span class="soon">${t("soon")}</span></div>`;
   const body = tab === "calc"
-    ? row("🤖", t("botCalcAll"), t("botCalcAllT")) + row("🔢", t("botOne"), t("botOneT"))
-    : row("🤖", t("botSellAll"), t("botSellAllT")) + row("🧮", t("botOne"), t("botOneT"));
+    ? row(IC.bot, t("botCalcAll"), t("botCalcAllT")) + row(IC.calc, t("botOne"), t("botOneT"))
+    : row(IC.bot, t("botSellAll"), t("botSellAllT")) + row(IC.calc, t("botOne"), t("botOneT"));
   m.innerHTML = `<p class="intro">${t("botIntro")}</p>
-    <div class="tabs"><button class="${tab==="sell"?"on":""}" onclick="go('bot/sell')">🛒 ${t("botSell")}</button><button class="${tab==="calc"?"on":""}" onclick="go('bot/calc')">🔢 ${t("botCalc")}</button></div>
+    <div class="tabs"><button class="${tab==="sell"?"on":""}" onclick="go('bot/sell')">${t("botSell")}</button><button class="${tab==="calc"?"on":""}" onclick="go('bot/calc')">${t("botCalc")}</button></div>
     <div class="card">${body}</div>`;
 }
 
@@ -661,7 +747,7 @@ async function renderAccess(m){
     const { data } = await sb.from(P + "_access_periods").select("ends_at,is_unlimited,status").eq("profile_id", S.user.id).eq("status","active").order("created_at",{ascending:false}).limit(1);
     const a = (data || [])[0];
     const txt = !S.hasAccess || !a ? t("accClosed") : a.is_unlimited || !a.ends_at ? t("accOpenForever") : `${t("accOpenUntil")} ${new Date(new Date(a.ends_at).getTime()-86400000).toLocaleDateString(S.lang === "kz" ? "kk-KZ" : "ru-RU")}`;
-    return m.innerHTML = `<div class="card" style="max-width:640px"><h2>${t("myAccess")}</h2><p style="font-size:17px">${S.hasAccess ? "💎" : "🔒"} ${esc(txt)}</p></div>`;
+    return m.innerHTML = `<div class="card" style="max-width:640px"><div class="big-ic" style="margin:0 0 6px">${S.hasAccess ? IC.gem : IC.lock}</div><h2>${t("myAccess")}</h2><p style="font-size:17px">${esc(txt)}</p></div>`;
   }
   const codeCard = (!S.isAdmin && S.member.role === "teacher") ? `<div class="card" style="max-width:640px;margin-bottom:16px"><p><b>${t("yourCode")}:</b></p><div class="code">${S.user.id.slice(0,8).toUpperCase()}</div><p class="muted">${t("codeHint")}</p></div>` : "";
   m.innerHTML = codeCard + `<div id="usersBox"></div>`;
