@@ -14,6 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="calc-portrait.js?v=20261203b"></script>
+<script src="calc-forecast.js?v=20261203"></script>
 <style>
 /* Тема «Чёрный и шампань-золото» — одна для всех языков */
 :root, html[data-lang="ru"], html[data-lang="kz"], html[data-lang="uz"], html[data-lang="uzl"] {
@@ -120,6 +121,8 @@ table.list { width:100%; border-collapse:collapse; font-size:14px; }
 table.list th, table.list td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--line-soft); vertical-align:middle; }
 table.list th { color:var(--gold2); font-weight:normal; font-size:13px; }
 .table-wrap { overflow-x:auto; }
+table.calc-tbl td, table.calc-tbl th { padding:7px 6px; white-space:nowrap; }
+@media print { table.calc-tbl { font-size:11px; } }
 .code { font-family:ui-monospace, Menlo, monospace; font-size:24px; letter-spacing:3px; color:var(--gold); border:1px solid var(--line); background:var(--input); padding:8px 16px; border-radius:10px; display:inline-block; }
 .toast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:#111; color:#fff; border:1px solid var(--gold2); padding:10px 16px; border-radius:12px; z-index:200; font-size:14px; }
 footer.foot { text-align:center; padding:16px; font-size:14px; color:var(--muted); }
@@ -681,6 +684,8 @@ function showResult(C, inp){
       <div class="key-nums">${R.key.map(([lab, n]) => `<div class="kn"><b>${n}</b><span>${esc(L3t(lab))}</span></div>`).join("")}</div>
       <div class="row noprint" style="justify-content:center;margin-top:14px"><button class="btn small" onclick="window.print()">${t("pdf")}</button></div></div>
     ${R.blocks.map(b => `<div class="card res-block"><h2 class="gold-text">${esc(L3t(b.h))}</h2>
+      ${b.intro ? `<p class="muted" style="font-size:14px">${esc(L3t(b.intro))}</p>` : ""}
+      ${b.table ? `<div class="table-wrap" style="margin:6px 0 10px"><table class="list calc-tbl"><tr>${b.table.head.map((h,j) => `<th${j ? ' style="text-align:center"' : ""}>${esc(L3t(h))}</th>`).join("")}</tr>${b.table.rows.map(r => `<tr>${r.map((c,j) => `<td${j ? ' style="text-align:center"' : ""}>${esc(typeof c === "object" ? L3t(c) : String(c))}</td>`).join("")}</tr>`).join("")}</table></div>` : ""}
       ${b.note && C.healthNote ? `<p class="muted" style="font-size:14px">${esc(L3t(C.healthNote))}</p>` : ""}
       ${b.items.map(i => `<div class="res-item"><div class="res-num">${i.n}</div><div class="res-txt">${i.lab ? `<div class="res-lab">${esc(L3t(i.lab))}</div>` : ""}<div class="article">${textHtml(calcText(C, i.s, i.n))}</div></div></div>`).join("")}</div>`).join("")}
     <p class="muted" style="text-align:center;font-size:12px">${t("textBy")}</p>`;
