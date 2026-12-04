@@ -672,7 +672,7 @@ function renderApp(){
         ${item(v==="access", IC.gem, t("access"), "access")}
         <button class="nav-item" onclick="installApp()"><span class="nav-icon">${IC.install}</span> ${t("installApp")}</button>
         <button class="nav-item logout" onclick="doLogout()"><span class="nav-icon">${IC.exit}</span> ${t("logout")}</button>
-        <div class="nav-docs"><a href="oferta.html?lang=${S.lang}" target="_blank" rel="noopener">${t("docOffer")}</a><a href="privacy-policy.html?lang=${S.lang}" target="_blank" rel="noopener">${t("docPrivacy")}</a></div></div></aside>
+</div></aside>
     <section class="main">${waveSvg("wm","right:-60px;top:40px;width:620px;height:150px")}${waveSvg("wb","left:0;bottom:30px;width:100%;height:120px;opacity:.6")}<div class="topbar"><h1 id="pageTitle"></h1><div class="account"><span class="mail">${esc(S.user.email)}</span>${langDrop()}</div></div>
       <div id="main"><div class="empty">${t("loading")}</div></div>${footerHtml()}</section></div>`;
   renderMain();
@@ -868,8 +868,7 @@ function showResult(C, inp){
       ${b.note && C.healthNote ? `<p class="muted" style="font-size:14px">${esc(L3t(C.healthNote))}</p>` : ""}
       ${b.items.map(i => `<div class="res-item"><div class="res-num">${i.n}</div><div class="res-txt">${i.lab ? `<div class="res-lab">${esc(L3t(i.lab))}</div>` : ""}<div class="article">${textHtml(calcText(C, i.s, i.n))}</div></div></div>`).join("")}</div></div>`).join("")}
     <div class="calc-note">✦ ${esc(t("calcNote"))}</div>
-    <p class="muted" style="text-align:center;font-size:12px">${t("textBy")}</p>
-    <div class="row noprint" style="justify-content:center;margin:10px 0 4px"><button class="btn" onclick="newCalc('${C.id}')">${t("newCalc")}</button><button class="btn ghost" onclick="go('')">${t("calcBack")}</button></div>`;
+    <div class="row noprint" style="justify-content:center;margin:10px 0 4px"><button class="btn" onclick="calcPdf('${C.id}', window._lastInp)">${t("pdf")}</button><button class="btn" onclick="newCalc('${C.id}')">${t("newCalc")}</button><button class="btn ghost" onclick="go('')">${t("calcBack")}</button></div>`;
   out.scrollIntoView({ behavior:"smooth", block:"start" });
 }
 
@@ -901,7 +900,7 @@ function calcDocHtml(C, inp){
       ${b.note && C.healthNote ? `<p class="muted">${esc(L3t(C.healthNote))}</p>` : ""}
       ${b.items.map(i => `<div class="it"><div class="n">${i.n}</div><div>${i.lab ? `<div class="lab">${esc(L3t(i.lab))}</div>` : ""}${md(calcText(C, i.s, i.n))}</div></div>`).join("")}`).join("")}
     <div class="note">✦ ${esc(t("calcNote"))}</div>
-    <div class="foot">${esc(t("textBy"))} · Numera Shop</div></div></body></html>`;
+    <div class="foot">Numera Shop</div></div></body></html>`;
 }
 function loadJs(src){ return new Promise((ok, no) => { if (document.querySelector(`script[src="${src}"]`)) return ok(); const sc = document.createElement("script"); sc.src = src; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }); }
 async function makePdf(html){
