@@ -15,10 +15,10 @@
 <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="calc-portrait.js?v=20261204"></script>
-<script src="calc-forecast.js?v=20261204"></script>
-<script src="calc-events.js?v=20261204b"></script>
+<script src="calc-forecast.js?v=20261204c"></script>
+<script src="calc-events.js?v=20261204c"></script>
 <script src="calc-archetypes.js?v=20261204"></script>
-<script src="calc-square.js?v=20261204"></script>
+<script src="calc-square.js?v=20261204c"></script>
 <style>
 /* Тема «Чёрный и шампань-золото» — одна для всех языков */
 :root, html[data-lang="ru"], html[data-lang="kz"], html[data-lang="uz"], html[data-lang="uzl"] {
@@ -298,7 +298,7 @@ table.cbx { border-collapse:collapse; font-size:13px; } table.cbx td { padding:2
 .acc-arr { transition:transform .2s; font-size:16px; } .acc-item.open .acc-arr { transform:rotate(180deg); }
 .acc-body { display:none; padding:16px 18px; border-top:1px solid rgba(214,170,90,.3); }
 .acc-item.open .acc-body { display:block; }
-.diag { margin:0 0 14px; padding:18px 14px; } .diag-t { text-align:center; font-size:20px; margin-bottom:12px; }
+.diag { margin:0 0 14px; padding:18px 14px; } .diag table.dg { width:100%; border-collapse:collapse; margin:0 0 12px; font-size:14px; } .diag table.dg th, .diag table.dg td { border:1px solid rgba(214,170,90,.45); padding:6px 8px; text-align:center; } .diag table.dg th { color:var(--gold); font-weight:normal; text-align:left; white-space:nowrap; background:rgba(214,170,90,.08); } .diag table.dg td.cur { background:rgba(214,170,90,.22); color:var(--gold); font-weight:bold; } .diag table.dg small { font-size:11px; line-height:1.25; display:block; white-space:nowrap; } .diag table.dg-kv { width:auto; min-width:280px; } .diag .dg-sub { color:var(--gold); margin:6px 0 8px; font-size:15px; } .diag-t { text-align:center; font-size:20px; margin-bottom:12px; }
 .calc-note { margin:16px 0 10px; border:1px solid rgba(214,170,90,.7); border-radius:14px; padding:14px 18px; background:linear-gradient(160deg,#16110a,#0a0806); color:var(--gold); font-style:italic; text-align:center; line-height:1.55; font-size:15px; }
 @media print { .acc-body { display:block !important; } .acc-arr { display:none; } }
 .calc-form { max-width:none; margin:0 auto 18px; }
@@ -538,7 +538,7 @@ function waveSvg(cls, style){ return `<svg class="wave ${cls}" style="${style}" 
 
 function logoHtml(){ return `<div class="logo">${nsLogo()}<div><div class="logo-title">${esc(CONFIG.logoTitle[S.lang])}</div><div class="logo-subtitle">${esc(CONFIG.logoSubtitle[S.lang])}</div></div></div>`; }
 function footerHtml(){ const site = CONFIG.site ? ` · <a href="https://${esc(CONFIG.site)}" target="_blank" rel="noopener">${esc(CONFIG.site)}</a>` : "";
-  return `<footer class="foot"><b>${esc(CONFIG.name[S.lang])}</b>${site}<br>© ${new Date().getFullYear()} · ${t("footer")}<br><a href="oferta.html?lang=${S.lang}" target="_blank" rel="noopener">${t("docOffer")}</a> · <a href="privacy-policy.html?lang=${S.lang}" target="_blank" rel="noopener">${t("docPrivacy")}</a></footer>`; }
+  return `<footer class="foot">© ${new Date().getFullYear()} · ${t("footer")}<br><a href="oferta.html?lang=${S.lang}" target="_blank" rel="noopener">${t("docOffer")}</a> · <a href="privacy-policy.html?lang=${S.lang}" target="_blank" rel="noopener">${t("docPrivacy")}</a></footer>`; }
 
 /* ========= Вход и регистрация ========= */
 let authView = "login";
@@ -880,33 +880,49 @@ function diagramSvg(D, light){
   const T = o => (o && (o[S.lang] || o.ru)) || "";
   const F = 'font-family="Georgia,serif"';
   if (D.type === "square") {
-    const P = [[50,200],[200,338],[350,200],[200,62],[55,62],[55,338],[345,338],[345,62],[200,200]];
-    const cell = (i) => { const [x,y] = P[i]; return `<text x="${x}" y="${y+4}" text-anchor="middle" ${F} font-size="30" font-weight="bold" fill="${c.nm}">${D.v[i] || "—"}</text><text x="${x}" y="${y+24}" text-anchor="middle" ${F} font-size="11.5" fill="${c.tx}">${esc(T(D.names[i]))}</text>`; };
+    const P = [[45,200],[200,345],[355,200],[200,55],[55,55],[55,345],[345,345],[345,55],[200,200]];
+    const cell = (i) => { const [x,y] = P[i]; return `<text x="${x}" y="${y+12}" text-anchor="middle" ${F} font-size="34" font-weight="bold" fill="${c.nm}">${D.v[i] || "—"}</text>`; };
     return `<svg viewBox="-6 -6 412 412" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:420px;display:block;margin:0 auto">
       <rect x="0" y="0" width="400" height="400" fill="${c.fill}" stroke="${c.ln}" stroke-width="2.5"/>
       <polygon points="200,0 400,200 200,400 0,200" fill="none" stroke="${c.ln}" stroke-width="2"/>
       <rect x="100" y="100" width="200" height="200" fill="none" stroke="${c.ln}" stroke-width="2"/>
       ${D.v.map((_, i) => cell(i)).join("")}</svg>`;
   }
-  if (D.type === "pyramid") {
-    const N = { M:[100,220], D:[260,220], Y:[420,220], P1:[180,150], P2:[340,150], P3:[260,88], P4:[260,28], O1:[180,290], O2:[340,290], O3:[260,352], O4:[260,412] };
-    const L = (a, b, dash) => `<line x1="${N[a][0]}" y1="${N[a][1]}" x2="${N[b][0]}" y2="${N[b][1]}" stroke="${c.ln}" stroke-width="${dash ? 1.2 : 1.8}" ${dash ? 'stroke-dasharray="5 4"' : ""}/>`;
-    const lines = [["M","P1"],["D","P1"],["D","P2"],["Y","P2"],["P1","P3"],["P2","P3"],["M","O1"],["D","O1"],["D","O2"],["Y","O2"],["O1","O3"],["O2","O3"]].map(x => L(x[0], x[1])).join("");
-    const node = (k, v, lab, side) => { const [x,y] = N[k]; const tx = side === "l" ? x - 28 : x + 28;
-      return `<circle cx="${x}" cy="${y}" r="20" fill="${c.bg}" stroke="${c.ln}" stroke-width="2"/><text x="${x}" y="${y+7}" text-anchor="middle" ${F} font-size="20" font-weight="bold" fill="${c.nm}">${v}</text>
-        <text x="${tx}" y="${y+4}" text-anchor="${side === "l" ? "end" : "start"}" ${F} font-size="12" fill="${c.tx}">${esc(lab)}</text>`; };
-    const base = (k, v, lab) => { const [x,y] = N[k]; return `<rect x="${x-34}" y="${y-24}" width="68" height="48" rx="10" fill="${c.fill}" stroke="${c.ln}" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" ${F} font-size="22" font-weight="bold" fill="${c.nm}">${v}</text><text x="${x}" y="${y+19}" text-anchor="middle" ${F} font-size="10.5" fill="${c.tx}">${esc(T(lab))}</text>`; };
-    const a = D.ages, ag = [`0–${a[0]}`, `${a[0]}–${a[1]}`, `${a[1]}–${a[2]}`, `${a[2]}+`];
-    const sl = i => `${i+1} ${T(D.stN)} · ${ag[i]} ${T(D.yrs)}`, ol = i => `${i+1} ${T(D.obN)}`;
-    return `<svg viewBox="0 0 520 440" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:560px;display:block;margin:0 auto">${lines}
-      ${node("P1", D.st[0], sl(0), "l")}${node("P2", D.st[1], sl(1), "r")}${node("P3", D.st[2], sl(2), "r")}${node("P4", D.st[3], sl(3), "r")}
-      ${node("O1", D.ob[0], ol(0), "l")}${node("O2", D.ob[1], ol(1), "r")}${node("O3", D.ob[2], ol(2), "r")}${node("O4", D.ob[3], ol(3), "r")}
-      ${base("M", D.base[0], D.baseN[0])}${base("D", D.base[1], D.baseN[1])}${base("Y", D.base[2], D.baseN[2])}</svg>`;
+  const tbl = (head, rows, cls) => `<div class="table-wrap"><table class="dg ${cls || ""}">${head ? `<tr>${head.map(h => `<th>${h}</th>`).join("")}</tr>` : ""}${rows.map(r => `<tr>${r.map(x => x && x.th ? `<th>${x.th}</th>` : `<td${x && x.cur ? ' class="cur"' : ""}>${x && x.v != null ? x.v : x}</td>`).join("")}</tr>`).join("")}</table></div>`;
+  if (D.type === "np") {
+    return tbl(D.hP.map(h => esc(T(h))), D.periods.map(r => [r[0], esc(T(r[1])), r[2]]))
+      + tbl(D.hS.map(h => esc(T(h))), D.stages.map(r => [r[0], esc(T(r[1])), r[2], r[3]]))
+      + `<div class="dg-sub">${esc(T(D.hY))}</div>` + tbl(null, D.year.map(r => [{ th: esc(T(r[0])) }, r[1]]), "dg-kv");
+  }
+  if (D.type === "sm") {
+    const cur = 4, Y = D.years, c2 = (v, i) => ({ v, cur: i === cur });
+    const per = y => y.period.split(" – ").join("<br>");
+    return tbl(null, [[{ th: esc(T(D.hCh)) }, D.ch], [{ th: esc(T(D.hFate)) }, D.fate]], "dg-kv")
+      + tbl(null, [
+          [{ th: esc(T(D.rows[0])) }, ...Y.map((y, i) => c2(`<small>${per(y)}</small>`, i))],
+          [{ th: esc(T(D.rows[1])) }, ...Y.map((y, i) => c2(y.age, i))],
+          [{ th: esc(T(D.rows[2])) }, ...Y.map((y, i) => c2(i === cur ? D.expr : "", i))],
+          [{ th: esc(T(D.rows[3])) }, ...Y.map((y, i) => c2(String(y.yy).padStart(2, "0"), i))],
+          [{ th: esc(T(D.rows[4])) }, ...Y.map((y, i) => c2(y.wd, i))],
+          [{ th: esc(T(D.rows[5])) }, ...Y.map((y, i) => c2(y.main, i))],
+          [{ th: esc(T(D.rows[6])) }, ...Y.map((y, i) => c2(y.bg, i))],
+          [{ th: esc(T(D.rows[7])) }, ...Y.map((y, i) => c2(y.ex, i))]], "dg-wide")
+      + `<div class="dg-sub">${esc(T(D.hM))}</div>`
+      + tbl(null, [
+          [{ th: esc(T(D.mRows[0])) }, ...D.months.map((m, i) => i + 1)],
+          [{ th: esc(T(D.mRows[1])) }, ...D.months.map(m => m.base)],
+          [{ th: esc(T(D.mRows[2])) }, ...D.months.map(m => m.bg)],
+          [{ th: esc(T(D.mRows[3])) }, ...D.months.map(m => m.ex)]], "dg-wide");
   }
   return "";
 }
 function diagramBlock(R){ if (!R.diagram) return ""; return `<div class="card diag"><div class="diag-t gold-text">${esc(L3t(R.diagram.title))}</div>${diagramSvg(R.diagram, false)}</div>`; }
-function diagramImg(R){ if (!R.diagram) return ""; const svg = diagramSvg(R.diagram, true); return `<h2>${esc(L3t(R.diagram.title))}</h2><div style="text-align:center"><img style="width:420px" src="data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(svg)))}"></div>`; }
+function diagramImg(R){ if (!R.diagram) return ""; const D = R.diagram;
+  if (D.type === "square") return `<h2>${esc(L3t(D.title))}</h2><div style="text-align:center"><img class="svgimg" style="width:340px;height:340px" src="data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(diagramSvg(D, true))))}"></div>`;
+  return `<h2>${esc(L3t(D.title))}</h2><div class="dgp">${diagramSvg(D, true)}</div>`; }
+function svgToPng(src, px){ return new Promise(ok => { const im = new Image(); im.onload = () => { const cv = document.createElement("canvas"); cv.width = px; cv.height = px; const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, px, px); g.drawImage(im, 0, 0, px, px); try { ok(cv.toDataURL("image/png")); } catch(e) { ok(src); } }; im.onerror = () => ok(src); im.src = src; }); }
+async function rasterSvgs(html){ const re = /src="(data:image\/svg\+xml;base64,[^"]+)"/g; let m, out = html; const list = []; while ((m = re.exec(html))) list.push(m[1]);
+  for (const src of list) out = out.split(src).join(await svgToPng(src, 900)); return out; }
 
 /* ========= PDF: предпросмотр и сохранение ========= */
 function calcDocHtml(C, inp){
@@ -927,6 +943,7 @@ function calcDocHtml(C, inp){
     .lab{font-weight:bold;margin-bottom:2px} .muted{color:#666;font-size:13px;font-style:italic}
     table{border-collapse:collapse;width:100%;margin:6px 0 10px;font-size:13px} td,th{border:1px solid #e2cfa6;padding:4px 6px;text-align:center} th{background:#f6eedc}
     .foot{margin-top:24px;text-align:center;font-size:11px;color:#888}
+    .dgp table{font-size:12px} .dgp th{background:#f6eedc;color:#5a4320;text-align:left;white-space:nowrap} .dgp td.cur{background:#f3e3bf;font-weight:bold} .dgp small{font-size:9.5px;line-height:1.2} .dgp .dg-sub{font-weight:bold;color:#7a5524;margin:10px 0 4px} .dgp .dg-kv{width:auto;min-width:300px}
     .note{margin-top:22px;border:1.5px solid #c9a35e;border-radius:10px;padding:12px 16px;background:#fbf6ea;color:#5a4320;font-style:italic;text-align:center}
   </style></head><body><div class="doc">
     <div class="top"><h1>${esc(L3t(C.title))}</h1><div class="sub">${esc([inp.lname, inp.name, inp.mname].filter(Boolean).join(" "))} · ${dt}</div>
@@ -937,7 +954,7 @@ function calcDocHtml(C, inp){
       ${b.note && C.healthNote ? `<p class="muted">${esc(L3t(C.healthNote))}</p>` : ""}
       ${b.items.map(i => `<div class="it"><div class="n">${i.n}</div><div>${i.lab ? `<div class="lab">${esc(L3t(i.lab))}</div>` : ""}${md(calcText(C, i.s, i.n))}</div></div>`).join("")}`).join("")}
     <div class="note">✦ ${esc(t("calcNote"))}</div>
-    <div class="foot">Numera Shop</div></div></body></html>`;
+    </div></body></html>`;
 }
 function loadJs(src){ return new Promise((ok, no) => { if (document.querySelector(`script[src="${src}"]`)) return ok(); const sc = document.createElement("script"); sc.src = src; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }); }
 async function makePdf(html){
@@ -975,7 +992,7 @@ async function makePdf(html){
 }
 async function showPdf(html, name){
   modal(`<div class="empty">${t("pdfMaking")}</div>`);
-  let res; try { res = await makePdf(html); } catch(e) { console.error(e); closeModal(); return toast(t("error")); }
+  let res; try { html = await rasterSvgs(html); res = await makePdf(html); } catch(e) { console.error(e); closeModal(); return toast(t("error")); }
   const file = new File([res.blob], name, { type:"application/pdf" }); window._pdfFile = file;
   const canShare = navigator.canShare && navigator.canShare({ files:[file] });
   $("modalRoot").innerHTML = `<div class="pdf-ov"><div class="pdf-bar"><b>${t("pdfPreview")}</b><span class="muted">${esc(name)}</span>
