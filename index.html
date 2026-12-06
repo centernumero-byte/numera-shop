@@ -1455,7 +1455,7 @@ async function renderUsers(m, admin){
       ${mgr ? `<td><select id="term_${u.id}" style="min-width:120px"><option value="0">${t("forever")}</option><option value="1">${t("m1")}</option><option value="3">${t("m3")}</option><option value="6">${t("m6")}</option><option value="12">${t("y1")}</option></select></td>
       <td><div class="row" style="flex-direction:column;align-items:stretch;gap:6px"><button class="btn small" onclick="fullAccess('${u.id}')">${t("fullAcc")}</button><button class="btn small ghost" onclick="openAccess('${u.id}')">${t("openAcc")}</button>${u.has_access ? `<button class="btn small danger" onclick="closeAccess('${u.id}')">${t("closeAcc2")}</button>` : ""}</div></td>` : ""}
       ${admin ? `<td>${u.uz_access ? `<span class="badge ok">${t("uzOn")}</span><br><button class="btn small ghost" onclick="setUz('${u.id}',false)">${t("closeAcc")}</button>` : `<span>${t("uzOff")}</span><br><button class="btn small" onclick="setUz('${u.id}',true)">${t("give")}</button>`}</td>
-      <td><label style="white-space:nowrap"><input type="checkbox" ${u.bot_access ? "checked" : ""} onchange="setBot('${u.id}',this.checked)"> ${t("botShow")}</label></td>
+      <td>${u.bot_access ? `<span class="badge ok">${t("uzOn")}</span><br><button class="btn small ghost" onclick="setBot('${u.id}',false)">${t("closeAcc")}</button>` : `<span>${t("uzOff")}</span><br><button class="btn small" onclick="setBot('${u.id}',true)">${t("give")}</button>`}</td>
       <td><button class="btn small ghost" onclick="removeUser('${u.id}')">${t("del")}</button></td>` : ""}</tr>`).join("")}</table></div>`;
 }
 function calcBoxes(u, admin){
@@ -1491,7 +1491,7 @@ async function openAccess(id){
 }
 async function closeAccess(id){ const { data } = await sb.rpc(P + "_set_access", { p_user:id, p_until:null, p_unlimited:false }); okToast(data); }
 async function confirmMail(id){ if (!confirm(t("confirmAsk"))) return; const { data } = await sb.rpc(P + "_admin_confirm_email", { p_user:id }); okToast(data); }
-async function setBot(id, on){ const { data } = await sb.rpc(P + "_set_bot", { p_user:id, p_on:on }); okToast(data); if (window._users && window._users[id]) window._users[id].bot_access = on; }
+async function setBot(id, on){ const { data } = await sb.rpc(P + "_set_bot", { p_user:id, p_on:on }); okToast(data); }
 async function setUz(id, on){ const { data } = await sb.rpc(P + "_set_uz", { p_user:id, p_on:on }); okToast(data); }
 async function removeUser(id){
   const u = (window._users || {})[id];
